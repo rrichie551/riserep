@@ -25,8 +25,9 @@ export function useLayout() {
   const { width, height } = useWindowDimensions();
   const isSmall = width < 360 || height < 640;
   const isTablet = Math.min(width, height) >= 600;
-  const contentWidth = Math.min(width, isTablet ? 560 : 520);
-  const scale = isSmall ? 0.88 : isTablet ? 1.1 : 1;
+  const isLargeTablet = isTablet && width >= 900;
+  const contentWidth = Math.min(width, isLargeTablet ? 680 : isTablet ? 560 : 520);
+  const scale = isSmall ? 0.88 : isLargeTablet ? 1.25 : isTablet ? 1.1 : 1;
   const pad = isSmall ? 16 : 20;
   return { width, height, isSmall, isTablet, contentWidth, scale, pad };
 }

@@ -9,6 +9,17 @@ appId: com.riserep.app
 - takeScreenshot: home
 - tapOn:
     id: "home-new"
+# The test store forgets purchases between launches, so a fresh launch shows the paywall first.
+- runFlow:
+    when:
+      visible:
+        id: "paywall-cta"
+    commands:
+      - takeScreenshot: paywall
+      - tapOn:
+          id: "paywall-cta"
+      - tapOn:
+          id: "home-new"
 - assertVisible:
     id: "edit-save"
 - scrollUntilVisible:

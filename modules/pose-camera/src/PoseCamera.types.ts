@@ -11,6 +11,6 @@ export type PoseCameraViewProps = {
   onPose?: (event: { nativeEvent: PoseEvent }) => void;
   onCameraError?: (event: { nativeEvent: { message: string } }) => void;
   style?: StyleProp<ViewStyle>;
-  /** Web/demo only: text shown in the placeholder */
-  demoLabel?: string;
+  /** Web previews only: which illustrated scene stands in for the camera */
+  demoScene?: 'pushups' | 'squats' | 'jacks';
 };

@@ -39,11 +39,11 @@ export function demoFromUrl(): DemoSetup | null {
     case 'home':
       return { route: { name: 'home' }, ...pro };
     case 'mission':
-      return { route: { name: 'mission', alarmId: 'a1', mission: { type: 'pushups', reps: 15 }, ringing: false, from: 'home' }, ...pro, repState: { reps: 11, feedback: 'GO_LOWER', inPosition: true } };
+      return { route: { name: 'mission', alarmId: 'a1', mission: { type: 'pushups', reps: 15 }, ringing: true, from: 'home' }, ...pro, repState: { reps: 11, feedback: 'GO_LOWER', inPosition: true } };
     case 'squats':
-      return { route: { name: 'mission', alarmId: 'a2', mission: { type: 'squats', reps: 20 }, ringing: false, from: 'home' }, ...pro, repState: { reps: 14, feedback: 'GOOD', inPosition: true } };
+      return { route: { name: 'mission', alarmId: 'a2', mission: { type: 'squats', reps: 20 }, ringing: true, from: 'home' }, ...pro, repState: { reps: 14, feedback: 'GOOD', inPosition: true } };
     case 'scan':
-      return { route: { name: 'mission', alarmId: 'a3', mission: { type: 'scan', reps: 0, scanCode: 'x' }, ringing: false, from: 'home' }, ...pro };
+      return { route: { name: 'mission', alarmId: 'a3', mission: { type: 'scan', reps: 0, scanCode: 'x' }, ringing: true, from: 'home' }, ...pro };
     case 'success':
       return { route: { name: 'success', type: 'pushups', reps: 15, wokeAt: new Date(2026, 11, 21, 6, 32).getTime() }, ...pro };
     case 'edit':

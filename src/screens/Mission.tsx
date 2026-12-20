@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { PoseCameraView, PoseEvent } from '../../modules/pose-camera';
+import { PoseCameraView, PoseEvent, ScanScene } from '../../modules/pose-camera';
 import { MISSION_LABEL, MissionConfig, resolveMission } from '../core/alarms';
 import { fromRaw } from '../core/pose';
 import { createRepCounter, Exercise, FEEDBACK_TEXT, RepState } from '../core/repCounter';
@@ -126,7 +126,11 @@ export function Mission({
               else setScanError(true);
             }}
           />
-        ) : null}
+        ) : (
+          <View style={StyleSheet.absoluteFill}>
+            <ScanScene />
+          </View>
+        )}
         <View style={[styles.overlayTop, { paddingTop: insets.top + 16 }]}>
           <T size={30} weight="800" align="center">
             Go scan your code
@@ -142,7 +146,7 @@ export function Mission({
   const progress = Math.min(1, state.reps / target);
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }} testID="mission-screen">
-      <PoseCameraView active style={StyleSheet.absoluteFill} onPose={onPose} demoLabel="Camera preview" />
+      <PoseCameraView active style={StyleSheet.absoluteFill} onPose={onPose} demoScene={exercise} />
       <View style={[styles.overlayTop, { paddingTop: insets.top + 14 }]}>
         <T size={15} weight="800" color={colors.amber} align="center">
           {MISSION_LABEL[exercise].toUpperCase()}
@@ -161,7 +165,7 @@ export function Mission({
           </T>
         </ProgressRing>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 16, width: '100%', maxWidth: 420 }}>
-          <Button title="Switch exercise" variant="secondary" onPress={switchExercise} style={{ flex: 1 }} testID="mission-switch" />
+          <Button title="Switch" variant="secondary" onPress={switchExercise} style={{ flex: 1 }} testID="mission-switch" />
           {!ringing && onCancel ? <Button title="Cancel" variant="ghost" onPress={onCancel} style={{ flex: 1 }} testID="mission-cancel" /> : null}
         </View>
       </View>

@@ -57,13 +57,16 @@ jobs:
             xcrun simctl bootstatus "$udid" -b
             xcrun simctl install "$udid" "$APP"
             mkdir -p e2e/$name
-            maestro --device "$udid" test -e OUT=e2e/$name .maestro/onboarding.yaml
-            maestro --device "$udid" test -e OUT=e2e/$name .maestro/screens.yaml
+            maestro --device "$udid" test -e OUT=$GITHUB_WORKSPACE/e2e/$name .maestro/onboarding.yaml
+            maestro --device "$udid" test -e OUT=$GITHUB_WORKSPACE/e2e/$name .maestro/screens.yaml
             xcrun simctl shutdown "$udid"
           }
           run "$BIG" iphone-large
           run "$SMALL" iphone-small
           run "$IPAD" ipad
+      - name: Keep Maestro debug output with the screenshots
+        if: always()
+        run: mkdir -p e2e && cp -R ~/.maestro/tests e2e/maestro-debug 2>/dev/null || true
       - name: Publish screenshots to the ci-results-ios branch
         if: always() && github.ref == 'refs/heads/main'
         env:

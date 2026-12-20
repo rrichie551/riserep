@@ -11,10 +11,10 @@ appId: com.riserep.app
 - takeScreenshot: ${OUT}/01-welcome
 - tapOn:
     id: "onb-next"
-- tapOn: "Every morning"
+- tapOn: ".*Every morning.*"
 - tapOn:
     id: "onb-next"
-- tapOn: "Gym before work"
+- tapOn: ".*Gym before work.*"
 - tapOn:
     id: "onb-next"
 - takeScreenshot: ${OUT}/02-time

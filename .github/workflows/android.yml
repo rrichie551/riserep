@@ -55,13 +55,16 @@ jobs:
           script: |
             adb install -r android/app/build/outputs/apk/release/app-release.apk
             mkdir -p e2e/phone e2e/small e2e/tablet
-            maestro test -e OUT=e2e/phone .maestro/onboarding.yaml
-            maestro test -e OUT=e2e/phone .maestro/alarm.yaml
+            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/phone .maestro/onboarding.yaml
+            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/phone .maestro/alarm.yaml
             adb shell wm size 720x1280 && adb shell wm density 320
-            maestro test -e OUT=e2e/small .maestro/screens.yaml
+            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/small .maestro/screens.yaml
             adb shell wm size 1600x2560 && adb shell wm density 320
-            maestro test -e OUT=e2e/tablet .maestro/screens.yaml
+            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/tablet .maestro/screens.yaml
             adb shell wm size reset && adb shell wm density reset
+      - name: Keep Maestro debug output with the screenshots
+        if: always()
+        run: mkdir -p e2e && cp -R ~/.maestro/tests e2e/maestro-debug 2>/dev/null || true
       - name: Publish screenshots to the ci-results-android branch
         if: always() && github.ref == 'refs/heads/main'
         env:

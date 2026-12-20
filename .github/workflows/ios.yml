@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   ios:
     runs-on: macos-26
@@ -28,7 +31,7 @@ jobs:
           EXPO_NO_TELEMETRY: 1
       - name: Install pods
         working-directory: ios
-        run: pod install
+        run: pod install --repo-update
       - name: Build for the simulator (Release, JS bundled in)
         run: |
           set -o pipefail
@@ -61,6 +64,11 @@ jobs:
           run "$BIG" iphone-large
           run "$SMALL" iphone-small
           run "$IPAD" ipad
+      - name: Publish screenshots to the ci-results-ios branch
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/publish-results.sh ci-results-ios e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:

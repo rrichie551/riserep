@@ -82,9 +82,9 @@ export function EditAlarm({ alarmId, onDone, onTest }: { alarmId?: string; onDon
       <TimePicker hour={a.hour} minute={a.minute} use24h={settings.use24h} onChange={(hour, minute) => setA((x) => ({ ...x, hour, minute }))} />
 
       <Section title="Repeat">
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 4 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 3 }}>
           {DAY_SHORT.map((d, i) => (
-            <Chip key={i} label={d} selected={a.days.includes(i)} onPress={() => toggleDay(i)} style={{ flex: 1, paddingHorizontal: 0 }} testID={`day-${i}`} />
+            <Chip key={i} label={d} selected={a.days.includes(i)} onPress={() => toggleDay(i)} style={{ flex: 1, minWidth: 0, paddingHorizontal: 0 }} testID={`day-${i}`} />
           ))}
         </View>
         <T size={13} color={colors.textMuted} style={{ marginTop: 6 }}>

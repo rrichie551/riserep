@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -38,6 +41,11 @@ jobs:
       - name: Make store screenshots and graphics
         if: always()
         run: node scripts/store-screenshots.mjs http://localhost:8088 store-shots
+      - name: Publish screenshots to the ci-results branch
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/publish-results.sh ci-results layout-shots store-shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

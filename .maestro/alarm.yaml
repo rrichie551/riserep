@@ -19,5 +19,5 @@ appId: com.riserep.app
     visible:
       id: "mission-screen"
     timeout: 90000
-- takeScreenshot: ${OUT}/07-alarm-mission
+- takeScreenshot: 07-alarm-mission
 - assertVisible: "PUSH-UPS"

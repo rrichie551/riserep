@@ -8,7 +8,7 @@ appId: com.riserep.app
 - extendedWaitUntil:
     visible: "Your snooze button just got fired."
     timeout: 60000
-- takeScreenshot: ${OUT}/01-welcome
+- takeScreenshot: 01-welcome
 - tapOn:
     id: "onb-next"
 - tapOn: ".*Every morning.*"
@@ -17,16 +17,16 @@ appId: com.riserep.app
 - tapOn: ".*Gym before work.*"
 - tapOn:
     id: "onb-next"
-- takeScreenshot: ${OUT}/02-time
+- takeScreenshot: 02-time
 - tapOn:
     id: "onb-next"
 - tapOn:
     id: "onb-next"
-- takeScreenshot: ${OUT}/03-mission-pick
+- takeScreenshot: 03-mission-pick
 - tapOn:
     id: "onb-next"
 - assertVisible: "Your RiseRep plan"
-- takeScreenshot: ${OUT}/04-plan
+- takeScreenshot: 04-plan
 - tapOn:
     id: "onb-next"
 - tapOn:
@@ -46,7 +46,7 @@ appId: com.riserep.app
 - extendedWaitUntil:
     visible: "Wake up on the first alarm. Every day."
     timeout: 20000
-- takeScreenshot: ${OUT}/05-paywall
+- takeScreenshot: 05-paywall
 - tapOn:
     id: "paywall-cta"
 - extendedWaitUntil:
@@ -54,4 +54,4 @@ appId: com.riserep.app
       id: "next-time"
     timeout: 20000
 - assertVisible: "6:30 AM"
-- takeScreenshot: ${OUT}/06-home
+- takeScreenshot: 06-home

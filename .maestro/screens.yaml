@@ -6,7 +6,7 @@ appId: com.riserep.app
     visible:
       id: "home-new"
     timeout: 30000
-- takeScreenshot: ${OUT}/home
+- takeScreenshot: home
 - tapOn:
     id: "home-new"
 - assertVisible:
@@ -14,11 +14,11 @@ appId: com.riserep.app
 - scrollUntilVisible:
     element:
       id: "edit-label"
-- takeScreenshot: ${OUT}/edit
+- takeScreenshot: edit
 - tapOn: "‹ Back"
 - tapOn:
     id: "home-settings"
-- takeScreenshot: ${OUT}/settings
+- takeScreenshot: settings
 - tapOn: "‹ Back"
 - assertVisible:
     id: "home-new"

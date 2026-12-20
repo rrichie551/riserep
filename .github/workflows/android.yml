@@ -34,6 +34,12 @@ jobs:
         with:
           name: riserep-android-apk
           path: android/app/build/outputs/apk/release/app-release.apk
+      - name: Free disk space for the emulator image
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk riserep.apk
+          rm -rf android node_modules ~/.gradle/caches
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk /usr/local/share/boost
+          df -h /
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -53,14 +59,13 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-front emulated
           script: |
-            adb install -r android/app/build/outputs/apk/release/app-release.apk
-            mkdir -p e2e/phone e2e/small e2e/tablet
-            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/phone .maestro/onboarding.yaml
-            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/phone .maestro/alarm.yaml
+            adb install -r riserep.apk
+            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-onboarding .maestro/onboarding.yaml
+            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-alarm .maestro/alarm.yaml
             adb shell wm size 720x1280 && adb shell wm density 320
-            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/small .maestro/screens.yaml
+            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/small-screens .maestro/screens.yaml
             adb shell wm size 1600x2560 && adb shell wm density 320
-            maestro test -e OUT=$GITHUB_WORKSPACE/e2e/tablet .maestro/screens.yaml
+            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/tablet-screens .maestro/screens.yaml
             adb shell wm size reset && adb shell wm density reset
       - name: Keep Maestro debug output with the screenshots
         if: always()

@@ -15,7 +15,7 @@
 <title>RiseRep: Do push-ups to turn off your alarm</title>
 <meta name="description" content="RiseRep is a real alarm clock that won't stop until you do push-ups, squats or jumping jacks on camera, or scan a code in another room. On-device, no account, no ads.">
 <link rel="canonical" href="https://riserep.app/">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#0F0E0D">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RiseRep">
@@ -47,16 +47,18 @@
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --orange: #FF6B2C;
-    --amber: #FFB547;
-    --navy: #0B1020;
-    --navy-2: #151B33;
-    --navy-3: #1E2747;
-    --cream: #FFF7EE;
-    --muted: #C9CCDA;
-    --ink: #0B1020;
+    --orange: #FF7A45;
+    --amber: #FFB36B;
+    --navy: #0F0E0D;
+    --navy-2: #171614;
+    --navy-3: #26231F;
+    --cream: #F5EFE6;
+    --muted: #A39B90;
+    --ink: #0F0E0D;
     --radius: 18px;
     --max: 1120px;
   }
@@ -79,7 +81,7 @@
   .skip:focus { left: 8px; top: 8px; }
 
   /* Header */
-  header.top { position: sticky; top: 0; z-index: 5; background: rgba(11, 16, 32, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--navy-3); }
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(15, 14, 13, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--navy-3); }
   .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
   .brand-mark { width: 32px; height: 32px; flex: none; }
@@ -90,10 +92,10 @@
 
   /* Hero */
   .hero { position: relative; overflow: hidden; padding: 44px 0 56px; background:
-      radial-gradient(120% 70% at 50% 110%, rgba(255, 107, 44, 0.55) 0%, rgba(255, 181, 71, 0.22) 35%, rgba(11, 16, 32, 0) 70%),
+      radial-gradient(120% 70% at 50% 110%, rgba(255, 122, 69, 0.55) 0%, rgba(255, 179, 107, 0.22) 35%, rgba(15, 14, 13, 0) 70%),
       var(--navy); }
   .hero .wrap { display: grid; gap: 36px; align-items: center; }
-  .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); background: rgba(255, 181, 71, 0.12); border: 1px solid rgba(255, 181, 71, 0.35); padding: 5px 10px; border-radius: 999px; }
+  .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); background: rgba(255, 179, 107, 0.12); border: 1px solid rgba(255, 179, 107, 0.35); padding: 5px 10px; border-radius: 999px; }
   h1 { font-size: clamp(2.1rem, 9vw, 4.2rem); line-height: 1.04; letter-spacing: -0.03em; margin: 16px 0 14px; font-weight: 900; }
   h1 .hl { background: linear-gradient(90deg, var(--orange), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { font-size: clamp(1.05rem, 3.6vw, 1.3rem); color: var(--muted); margin: 0 0 24px; max-width: 34ch; }
@@ -128,7 +130,7 @@
   .icon { width: 40px; height: 40px; }
 
   .split { display: grid; gap: 28px; align-items: center; }
-  .proof { background: linear-gradient(160deg, var(--navy-3), var(--navy)); border: 1px solid rgba(255, 181, 71, 0.35); border-radius: 22px; padding: 22px; max-width: 360px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+  .proof { background: linear-gradient(160deg, var(--navy-3), var(--navy)); border: 1px solid rgba(255, 179, 107, 0.35); border-radius: 22px; padding: 22px; max-width: 360px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
   .proof .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
   .proof .row:last-child { border-bottom: 0; }
   .proof .big { font-size: 2.4rem; font-weight: 900; color: var(--amber); line-height: 1; }
@@ -186,6 +188,10 @@
     .badge { min-width: 0; width: 100%; }
     .btn-small { padding: 8px 10px; font-size: 0.82rem; }
   }
+  /* Type: calm serif headlines, Inter for everything else */
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1, h2, h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400 !important; letter-spacing: -0.01em !important; }
+  h1 .hl { background: none; color: var(--orange); }
 </style>
 </head>
 <body>
@@ -195,11 +201,11 @@
   <div class="wrap">
     <a class="brand" href="#" aria-label="RiseRep home">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF6B2C"/><stop offset="1" stop-color="#FFB547"/></linearGradient></defs>
+        <defs><linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#FFB36B"/></linearGradient></defs>
         <rect width="32" height="32" rx="9" fill="url(#bm)"/>
-        <path d="M6 22h20" stroke="#0B1020" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M10 22a6 6 0 0 1 12 0" fill="#0B1020"/>
-        <path d="M16 6v5M8.5 9.5l2.6 2.6M23.5 9.5l-2.6 2.6" stroke="#0B1020" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M6 22h20" stroke="#0F0E0D" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M10 22a6 6 0 0 1 12 0" fill="#0F0E0D"/>
+        <path d="M16 6v5M8.5 9.5l2.6 2.6M23.5 9.5l-2.6 2.6" stroke="#0F0E0D" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
       RiseRep
     </a>
@@ -240,22 +246,22 @@
         <svg viewBox="0 0 300 610" role="img" aria-label="Phone showing a RiseRep alarm at 6:00 asking for 10 push-ups">
           <defs>
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#151B33"/>
+              <stop offset="0" stop-color="#171614"/>
               <stop offset="0.65" stop-color="#2A1E2B"/>
-              <stop offset="1" stop-color="#FF6B2C"/>
+              <stop offset="1" stop-color="#FF7A45"/>
             </linearGradient>
           </defs>
           <rect x="2" y="2" width="296" height="606" rx="46" fill="#05070F" stroke="#2C3452" stroke-width="3"/>
           <rect x="16" y="16" width="268" height="578" rx="34" fill="url(#scr)"/>
           <rect x="112" y="28" width="76" height="20" rx="10" fill="#05070F"/>
-          <text x="150" y="150" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="64" font-weight="800" fill="#FFF7EE">6:00</text>
-          <text x="150" y="182" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="15" fill="#C9CCDA">Wake-up mission</text>
+          <text x="150" y="150" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="64" font-weight="800" fill="#F5EFE6">6:00</text>
+          <text x="150" y="182" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="15" fill="#A39B90">Wake-up mission</text>
           <circle cx="150" cy="300" r="74" fill="none" stroke="#2C3452" stroke-width="12"/>
-          <circle cx="150" cy="300" r="74" fill="none" stroke="#FFB547" stroke-width="12" stroke-linecap="round" stroke-dasharray="325 465" transform="rotate(-90 150 300)"/>
-          <text x="150" y="312" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="40" font-weight="900" fill="#FFF7EE">7/10</text>
-          <text x="150" y="410" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFF7EE">Push-ups</text>
-          <rect x="48" y="500" width="204" height="52" rx="26" fill="#FFF7EE"/>
-          <text x="150" y="532" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#0B1020">3 more to stop</text>
+          <circle cx="150" cy="300" r="74" fill="none" stroke="#FFB36B" stroke-width="12" stroke-linecap="round" stroke-dasharray="325 465" transform="rotate(-90 150 300)"/>
+          <text x="150" y="312" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="40" font-weight="900" fill="#F5EFE6">7/10</text>
+          <text x="150" y="410" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#F5EFE6">Push-ups</text>
+          <rect x="48" y="500" width="204" height="52" rx="26" fill="#F5EFE6"/>
+          <text x="150" y="532" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#0F0E0D">3 more to stop</text>
         </svg>
         <img src="assets/hero.png" alt="RiseRep counting push-ups during a 6:00 alarm: rep counter at 7 of 10 with the alarm still ringing" width="1170" height="2532" onerror="this.style.display='none'">
       </div>
@@ -294,22 +300,22 @@
       <p class="section-lead">Not just push-ups. Choose what works for your body, or let RiseRep choose for you.</p>
       <div class="grid four">
         <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FF6B2C"/><path d="M8 26h24M12 26l6-8h8M27 18a2.5 2.5 0 1 0 0-.1" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FF7A45"/><path d="M8 26h24M12 26l6-8h8M27 18a2.5 2.5 0 1 0 0-.1" stroke="#0F0E0D" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h3>Push-ups</h3>
           <p>The classic. Choose 5, 10, 20 or more.</p>
         </div>
         <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FFB547"/><circle cx="20" cy="10" r="3" fill="#0B1020"/><path d="M20 14v8l-6 4v6M20 22l6 4v6M13 18h14" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FFB36B"/><circle cx="20" cy="10" r="3" fill="#0F0E0D"/><path d="M20 14v8l-6 4v6M20 22l6 4v6M13 18h14" stroke="#0F0E0D" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h3>Squats</h3>
           <p>Easy on the wrists, still gets your blood moving.</p>
         </div>
         <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FF6B2C"/><circle cx="20" cy="9" r="3" fill="#0B1020"/><path d="M20 13v10M20 23l-7 9M20 23l7 9M20 16l-8-6M20 16l8-6" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FF7A45"/><circle cx="20" cy="9" r="3" fill="#0F0E0D"/><path d="M20 13v10M20 23l-7 9M20 23l7 9M20 16l-8-6M20 16l8-6" stroke="#0F0E0D" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
           <h3>Jumping jacks</h3>
           <p>The fastest way from groggy to awake.</p>
         </div>
         <div class="card">
-          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FFB547"/><path d="M10 10h7v7h-7zM23 10h7v7h-7zM10 23h7v7h-7zM23 23h3v3h-3zM27 27h3v3h-3z" fill="#0B1020"/></svg>
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FFB36B"/><path d="M10 10h7v7h-7zM23 10h7v7h-7zM10 23h7v7h-7zM23 23h3v3h-3zM27 27h3v3h-3z" fill="#0F0E0D"/></svg>
           <h3>Scan to stop</h3>
           <p>Stick a QR code or barcode in the bathroom or kitchen. You have to walk there to turn it off.</p>
         </div>

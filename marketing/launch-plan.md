@@ -228,20 +228,23 @@ Go Tall's long onboarding still had a 91% paywall show rate, because every quest
 
 - Yearly plan selected by default, shown as "$29.99 a year (about $2.50 a month)", with the 3-day free trial. Monthly $7.99 as the second option. Stacker pushes yearly because it brings the full year's money up front [V7 Stacker].
 - **Honest trial timeline [Suggestion]:** "Today: full access. Day 2: we'll remind you before your trial ends. Day 3: your yearly plan starts. Cancel any time before." Then actually send a local notification 24 hours before the trial ends. This costs a few conversions but cuts refunds, chargebacks and angry 1-star reviews, which hurt ASO far more.
-- Headline sells the outcome, not features: "Wake up on the first alarm. Every day." [V42: sell the outcome].
+- Headline sells the outcome, not features: "Up on the first alarm. Every morning." [V42: sell the outcome].
 - Required on the paywall: price, length, auto-renew note, Restore Purchases, Terms and Privacy links.
 
-### Exit offer: Lifetime $59.99
+### How the app asks for money (built this way)
 
-- Shown once, when someone closes the paywall without starting a trial.
-- Copy: "Not into subscriptions? Get RiseRep for life. $59.99 once." Lifetime deals carry a big share of revenue for several founders in the videos (about 60% of purchases in [V19], and most sales in [V41], by their own account).
-- **Honesty rules:** no fake countdown timer, no "only 2 left". If you call it a one-time offer, make sure it really only shows once per install. If you later put Lifetime in Settings at the same price, change the wording to "Special offer" instead of "one-time".
+- **3 free mornings first.** Every feature works for the first 3 real wake-ups, so people feel it work before paying. This follows the videos' advice to show value fast [V46 Early: the push-up moment sells itself], without a hard wall on day one.
+- **One paywall at the end of onboarding,** with "Try 3 free mornings first" as a clearly visible second button. No hidden close button, no second pop-up.
+- **Natural moments after that:** a quiet "2 of 3 free mornings left · See Pro" line on Home, a soft card on the success screen, and one calm card when the free mornings run out ("Keep my alarms on").
+- **Lifetime $59.99 is a plain third option on the paywall,** not a pop-up. Lifetime deals carry a big share of revenue for several founders in the videos (about 60% of purchases in [V19], most sales in [V41], by their own account).
+- **Honesty rules:** no fake countdown timer, no "only 2 left", trial reminder the day before it ends.
 
 ### Paywall A/B ideas (one at a time, run each for 300+ paywall views per variant)
 
 | Test | A | B | Why |
 |---|---|---|---|
 | Price | Yearly $29.99 | Yearly $39.99 | V8 says price tests beat onboarding tweaks [V8] |
+| Free mornings | 3 | 5 | More mornings may raise conversion after the habit forms; check revenue per install, not just conversion [Suggestion] |
 | Trial | 3-day trial | 7-day trial | Longer trials can lift trial starts; check trial-to-paid too. Levla uses 7 days [V5 Levla] |
 | Plan set | Yearly + Monthly | Yearly only, Monthly behind "more plans" | Fewer choices |
 | Demo position | Live 3-rep demo before paywall | Paywall before demo | Tests "paywall after the wow" [V4 Sound Boost] |

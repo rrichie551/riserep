@@ -31,14 +31,14 @@ export function DemoScene({ scene }: { scene: string }) {
     <Svg width="100%" height="100%" viewBox="0 0 50 100" preserveAspectRatio="xMidYMid slice">
       <Defs>
         <LinearGradient id="room" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#2b2f45" />
-          <Stop offset="0.535" stopColor="#3a3346" />
-          <Stop offset="0.535" stopColor="#4a3a36" />
-          <Stop offset="1" stopColor="#2e2622" />
+          <Stop offset="0" stopColor="#2a2521" />
+          <Stop offset="0.535" stopColor="#3a322b" />
+          <Stop offset="0.535" stopColor="#4b3f35" />
+          <Stop offset="1" stopColor="#2b241f" />
         </LinearGradient>
         <LinearGradient id="window" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor="#FFB547" stopOpacity="0.55" />
-          <Stop offset="1" stopColor="#FF6B2C" stopOpacity="0.25" />
+          <Stop offset="0" stopColor="#FFC58F" stopOpacity="0.5" />
+          <Stop offset="1" stopColor="#FF7A45" stopOpacity="0.2" />
         </LinearGradient>
       </Defs>
       <Rect x="0" y="0" width="50" height="100" fill="url(#room)" />
@@ -47,17 +47,17 @@ export function DemoScene({ scene }: { scene: string }) {
       {bones.map(([a, b], i) => {
         const pa = get(a);
         const pb = get(b);
-        return pa && pb ? <Line key={`b${i}`} x1={pa[1]} y1={pa[2]} x2={pb[1]} y2={pb[2]} stroke="#11141f" strokeWidth={4} strokeLinecap="round" /> : null;
+        return pa && pb ? <Line key={`b${i}`} x1={pa[1]} y1={pa[2]} x2={pb[1]} y2={pb[2]} stroke="#15120f" strokeWidth={4} strokeLinecap="round" /> : null;
       })}
-      <Circle cx={s.head[0]} cy={s.head[1]} r={3} fill="#11141f" />
+      <Circle cx={s.head[0]} cy={s.head[1]} r={3} fill="#15120f" />
       {/* skeleton overlay */}
       {bones.map(([a, b], i) => {
         const pa = get(a);
         const pb = get(b);
-        return pa && pb ? <Line key={`s${i}`} x1={pa[1]} y1={pa[2]} x2={pb[1]} y2={pb[2]} stroke="#FF6B2C" strokeOpacity={0.9} strokeWidth={0.6} /> : null;
+        return pa && pb ? <Line key={`s${i}`} x1={pa[1]} y1={pa[2]} x2={pb[1]} y2={pb[2]} stroke="#FF7A45" strokeOpacity={0.95} strokeWidth={0.6} /> : null;
       })}
       {pts.filter((p) => p[0] !== 'head').map(([k, x, y]) => (
-        <Circle key={k} cx={x} cy={y} r={1} fill="#FFB547" stroke="#0B1020" strokeWidth={0.3} />
+        <Circle key={k} cx={x} cy={y} r={1} fill="#F5EFE6" stroke="#FF7A45" strokeWidth={0.3} />
       ))}
     </Svg>
   );
@@ -66,20 +66,20 @@ export function DemoScene({ scene }: { scene: string }) {
 export function ScanScene() {
   return (
     <Svg width="100%" height="100%" viewBox="0 0 50 100" preserveAspectRatio="xMidYMid slice">
-      <Rect x="0" y="0" width="50" height="100" fill="#cfd6df" />
-      <Rect x="7" y="14" width="36" height="34" rx="2" fill="#9fb3c3" stroke="#e9eef2" strokeWidth={1} />
-      <Rect x="0" y="52" width="50" height="48" fill="#eef1f4" />
+      <Rect x="0" y="0" width="50" height="100" fill="#d9d3cb" />
+      <Rect x="7" y="14" width="36" height="34" rx="2" fill="#b4aca2" stroke="#efe9e1" strokeWidth={1} />
+      <Rect x="0" y="52" width="50" height="48" fill="#ece6de" />
       <Rect x="17" y="24" width="16" height="16" fill="#ffffff" />
       {Array.from({ length: 49 }).map((_, i) => {
         const x = i % 7;
         const y = Math.floor(i / 7);
         const on = (x * 7 + y * 3 + x * y) % 3 === 0 || (x < 2 && y < 2) || (x > 4 && y < 2) || (x < 2 && y > 4);
-        return on ? <Rect key={i} x={18 + x * 2} y={25 + y * 2} width={2} height={2} fill="#0B1020" /> : null;
+        return on ? <Rect key={i} x={18 + x * 2} y={25 + y * 2} width={2} height={2} fill="#14120F" /> : null;
       })}
       {[[13, 20, 1, 1], [37, 20, -1, 1], [13, 44, 1, -1], [37, 44, -1, -1]].map(([x, y, dx, dy], i) => (
         <React.Fragment key={i}>
-          <Line x1={x} y1={y} x2={x + dx * 4} y2={y} stroke="#FF6B2C" strokeWidth={1} strokeLinecap="round" />
-          <Line x1={x} y1={y} x2={x} y2={y + dy * 4} stroke="#FF6B2C" strokeWidth={1} strokeLinecap="round" />
+          <Line x1={x} y1={y} x2={x + dx * 4} y2={y} stroke="#FF7A45" strokeWidth={1} strokeLinecap="round" />
+          <Line x1={x} y1={y} x2={x} y2={y + dy * 4} stroke="#FF7A45" strokeWidth={1} strokeLinecap="round" />
         </React.Fragment>
       ))}
     </Svg>

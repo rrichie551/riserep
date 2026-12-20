@@ -92,9 +92,10 @@ A NOTE ON SAFETY
 Move at your own pace and pick a rep count that suits you. If you have an injury or a health condition, check with your doctor first, or use Scan to stop instead of an exercise mission.
 
 SUBSCRIPTION
-RiseRep needs a subscription to use after onboarding.
+Your first 3 mornings are free with every feature. After that, alarms need RiseRep Pro.
 • Yearly: $29.99 per year, with a 3-day free trial.
 • Monthly: $7.99 per month.
+• Lifetime: $59.99 once.
 Prices are in US dollars and may differ in your country.
 
 Payment is charged to your Apple Account when you confirm the purchase, or when the free trial ends. Subscriptions renew automatically unless you turn off auto-renew at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period. You can manage or cancel your subscription in your Apple Account settings after purchase. Any unused part of a free trial ends when you buy a subscription.
@@ -192,12 +193,12 @@ NO LOGIN
 There is no account. No demo credentials are needed.
 
 SUBSCRIPTION
-After onboarding there is a paywall (yearly with a 3-day free trial, or monthly). You can subscribe with a sandbox account. Restore Purchases is on the paywall and in Settings. Links to our Terms of Use (Apple standard EULA) and Privacy Policy are on the paywall and in Settings.
+After onboarding there is a paywall (yearly with a 3-day free trial, monthly, or lifetime) with a visible "Try 3 free mornings first" button, so you can test everything without buying. You can also subscribe with a sandbox account. Restore Purchases is on the paywall and in Settings. Links to our Terms of Use (Apple standard EULA) and Privacy Policy are on the paywall and in Settings.
 
 FASTEST WAY TO TEST (DEMO MODE)
-1. Finish onboarding and start the free trial with your sandbox account.
-2. Go to Settings > Demo mode [confirm exact path in build]. Demo mode sets rep targets to 3 and adds a "Ring in 1 minute" button.
-3. Tap "Ring in 1 minute", lock the phone and wait. The alarm rings on the Lock Screen through AlarmKit.
+1. Finish onboarding and tap "Try 3 free mornings first" (or start the trial with your sandbox account).
+2. Open Settings (gear icon) and tap "Ring a test alarm in 10 seconds".
+3. Lock the phone and wait. The alarm rings on the Lock Screen through AlarmKit. Tap "Start mission" to open the rep counter.
 4. Open RiseRep from the alarm and complete the mission:
    - Exercise missions: place the phone about 1.5 to 2 meters away with your upper body in frame and do 3 reps. The counter goes up on each rep. If you can't exercise during review, Demo mode shows a "Simulate reps" button (it only exists in Demo mode).
    - Scan to stop: in Demo mode the app accepts any barcode or QR code, for example the barcode on a product box or a QR code shown on another screen.

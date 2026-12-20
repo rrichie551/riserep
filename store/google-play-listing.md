@@ -68,9 +68,10 @@ A note on safety
 Move at your own pace and pick a rep count that suits you. If you have an injury or a health condition, check with your doctor first, or use Scan to stop instead of an exercise mission.
 
 Subscription
-RiseRep needs a subscription to use after onboarding.
+Your first 3 mornings are free with every feature. After that, alarms need RiseRep Pro.
 • Yearly: $29.99 per year, with a 3-day free trial.
 • Monthly: $7.99 per month.
+• Lifetime: $59.99 once.
 Prices are in US dollars and may differ in your country. Subscriptions renew automatically through Google Play until you cancel. You can cancel any time in the Play Store app under Payments and subscriptions. If you cancel during the free trial, you won't be charged.
 
 Terms of Use: [https://riserep.app/terms]

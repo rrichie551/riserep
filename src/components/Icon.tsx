@@ -36,7 +36,7 @@ export function Icon({ name, size = 22, color = colors.text, strokeWidth = 1.7 }
       case 'shuffle':
         return <Path d="M4 7h3.5c4.5 0 4.5 10 9 10H20M4 17h3.5c1.6 0 2.6-1.3 3.4-3M20 7h-3.5c-1.6 0-2.6 1.3-3.4 3M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5" {...p} />;
       case 'pushup':
-        return (<><Circle cx={5.5} cy={10} r={1.6} {...p} /><Path d="M7.5 11.5 20 14M9 12l-.6 4.5M8.4 16.5h1.8M20 14v3" {...p} /></>);
+        return (<><Circle cx={5} cy={8.5} r={1.9} {...p} /><Path d="M7.2 10.4 20.5 15.5M9.2 11.2 9 17.5M3 18.5h18" {...p} /></>);
       case 'squat':
         return (<><Circle cx={12} cy={4.8} r={1.6} {...p} /><Path d="M12 7v5.5l-3.5 2.5 2 4.5M12 12.5l3.5 2.5-1.5 4.5M12 9l-4.5 1.5M12 9l4.5 1.5" {...p} /></>);
       case 'jack':

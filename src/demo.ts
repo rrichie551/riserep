@@ -50,12 +50,14 @@ export function demoFromUrl(): DemoSetup | null {
       return { route: { name: 'edit', alarmId: 'a1' }, ...pro };
     case 'paywall':
       return { route: { name: 'paywall', then: 'home' }, state: { ...base, isPro: false } };
-    case 'offer':
-      return { route: { name: 'paywall', then: 'home', exitOffer: true }, state: { ...base, isPro: false } };
+    case 'onboarding-paywall':
+      return { route: { name: 'paywall', then: 'home', context: 'onboarding' }, state: { ...base, logs: [], isPro: false } };
     case 'settings':
       return { route: { name: 'settings' }, ...pro };
     case 'locked':
       return { route: { name: 'home' }, state: { ...base, isPro: false }, now: NOW };
+    case 'free':
+      return { route: { name: 'home' }, state: { ...base, logs: logs(1), isPro: false }, now: NOW };
     default:
       return {
         route: { name: 'onboarding', step: shot === 'onboarding' ? undefined : shot === 'pick' ? 'mission' : shot },

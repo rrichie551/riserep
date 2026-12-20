@@ -7,6 +7,7 @@ import { requestAlarmPermissions } from '../services/alarmService';
 import { useStore } from '../store';
 import { colors } from '../theme';
 import { TimePicker } from '../components/TimePicker';
+import { Icon, SunMark } from '../components/Icon';
 import { Button, Card, Option, Screen, T } from '../components/ui';
 
 type Step = 'welcome' | 'snooze' | 'goal' | 'time' | 'fitness' | 'mission' | 'plan' | 'try' | 'permissions';
@@ -62,43 +63,37 @@ export function Onboarding({ onTryMission, onFinish, initialStep }: { onTryMissi
 
   return (
     <Screen footer={footer}>
-      <View style={{ flexDirection: 'row', gap: 4, marginVertical: 14 }}>
-        {STEPS.map((s, n) => (
-          <View key={s} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: n <= i ? colors.orange : colors.border }} />
-        ))}
+      <View style={{ height: 2, borderRadius: 1, backgroundColor: colors.hairline, marginTop: 14, marginBottom: 18, overflow: 'hidden' }}>
+        <View style={{ width: `${((i + 1) / STEPS.length) * 100}%`, height: 2, backgroundColor: colors.accent }} />
       </View>
       {step === 'welcome' && (
-        <View style={{ gap: 16, marginTop: 30 }}>
-          <T size={64} align="center">
-            ⏰💪
-          </T>
-          <T size={38} weight="800" align="center">
+        <View style={{ gap: 18, marginTop: 40, alignItems: 'center' }}>
+          <SunMark size={112} />
+          <T size={46} variant="display" align="center" style={{ marginTop: 10 }}>
             Your snooze button just got fired.
           </T>
-          <T size={18} color={colors.textDim} align="center">
-            RiseRep is a real alarm that only stops when you do push-ups, squats or jumping jacks on camera.
+          <T size={17} color={colors.textDim} align="center" style={{ maxWidth: 360 }}>
+            A real alarm that only stops when you do a few push-ups, squats or jumping jacks.
           </T>
-          <Card style={{ marginTop: 10 }}>
-            <T size={15} color={colors.textDim} align="center">
-              Reps are counted on your phone. No video is ever uploaded or saved.
-            </T>
-          </Card>
+          <T size={13} color={colors.textMuted} align="center" style={{ marginTop: 18 }}>
+            Counted on your phone. Nothing is recorded.
+          </T>
         </View>
       )}
       {step === 'snooze' && (
         <Q title="How often do you hit snooze?">
-          <Option emoji="😇" title="Almost never" selected={a.snoozeHabit === 'never'} onPress={() => set('snoozeHabit', 'never')} />
-          <Option emoji="😅" title="Some mornings" selected={a.snoozeHabit === 'sometimes'} onPress={() => set('snoozeHabit', 'sometimes')} />
-          <Option emoji="😴" title="Every morning" selected={a.snoozeHabit === 'daily'} onPress={() => set('snoozeHabit', 'daily')} />
-          <Option emoji="🧟" title="Five times, minimum" selected={a.snoozeHabit === 'many'} onPress={() => set('snoozeHabit', 'many')} />
+          <Option icon="moon" title="Almost never" selected={a.snoozeHabit === 'never'} onPress={() => set('snoozeHabit', 'never')} />
+          <Option icon="bell" title="Some mornings" selected={a.snoozeHabit === 'sometimes'} onPress={() => set('snoozeHabit', 'sometimes')} />
+          <Option icon="alarm" title="Every morning" selected={a.snoozeHabit === 'daily'} onPress={() => set('snoozeHabit', 'daily')} />
+          <Option icon="flame" title="Five times, minimum" selected={a.snoozeHabit === 'many'} onPress={() => set('snoozeHabit', 'many')} />
         </Q>
       )}
       {step === 'goal' && (
         <Q title="What do you want your mornings for?">
-          <Option emoji="🏋️" title="Gym before work" selected={a.goal === 'gym'} onPress={() => set('goal', 'gym')} />
-          <Option emoji="📚" title="Study time" selected={a.goal === 'study'} onPress={() => set('goal', 'study')} />
-          <Option emoji="💼" title="A calm start to work" selected={a.goal === 'work'} onPress={() => set('goal', 'work')} />
-          <Option emoji="🔥" title="Discipline, every day" selected={a.goal === 'discipline'} onPress={() => set('goal', 'discipline')} />
+          <Option icon="dumbbell" title="Gym before work" selected={a.goal === 'gym'} onPress={() => set('goal', 'gym')} />
+          <Option icon="book" title="Study time" selected={a.goal === 'study'} onPress={() => set('goal', 'study')} />
+          <Option icon="briefcase" title="A calm start to work" selected={a.goal === 'work'} onPress={() => set('goal', 'work')} />
+          <Option icon="target" title="Discipline, every day" selected={a.goal === 'discipline'} onPress={() => set('goal', 'discipline')} />
         </Q>
       )}
       {step === 'time' && (
@@ -110,72 +105,58 @@ export function Onboarding({ onTryMission, onFinish, initialStep }: { onTryMissi
       )}
       {step === 'fitness' && (
         <Q title="How fit are you right now?" sub="We'll set your rep count. You can change it any time.">
-          <Option emoji="🌱" title="Just starting" subtitle="Easy reps to get moving" selected={a.fitness === 'beginner'} onPress={() => set('fitness', 'beginner')} />
-          <Option emoji="⚡" title="I work out sometimes" selected={a.fitness === 'regular'} onPress={() => set('fitness', 'regular')} />
-          <Option emoji="🦾" title="Bring it on" subtitle="More reps, more awake" selected={a.fitness === 'athlete'} onPress={() => set('fitness', 'athlete')} />
+          <Option icon="sprout" title="Just starting" subtitle="Easy reps to get moving" selected={a.fitness === 'beginner'} onPress={() => set('fitness', 'beginner')} />
+          <Option icon="bolt" title="I work out sometimes" selected={a.fitness === 'regular'} onPress={() => set('fitness', 'regular')} />
+          <Option icon="flame" title="Bring it on" subtitle="More reps, more awake" selected={a.fitness === 'athlete'} onPress={() => set('fitness', 'athlete')} />
         </Q>
       )}
       {step === 'mission' && (
         <Q title="Pick your wake-up mission">
-          <Option emoji="💪" title="Push-ups" subtitle="The classic" selected={a.mission === 'pushups'} onPress={() => set('mission', 'pushups')} />
-          <Option emoji="🦵" title="Squats" subtitle="Easy on the wrists" selected={a.mission === 'squats'} onPress={() => set('mission', 'squats')} />
-          <Option emoji="⭐" title="Jumping jacks" subtitle="Gets your heart going" selected={a.mission === 'jacks'} onPress={() => set('mission', 'jacks')} />
-          <Option emoji="🎲" title="Random" subtitle="A different one every day" selected={a.mission === 'random'} onPress={() => set('mission', 'random')} />
-          <Option emoji="📷" title="Scan to stop" subtitle="Walk to the bathroom and scan a code" selected={a.mission === 'scan'} onPress={() => set('mission', 'scan')} />
+          <Option icon="pushup" title="Push-ups" subtitle="The classic" selected={a.mission === 'pushups'} onPress={() => set('mission', 'pushups')} />
+          <Option icon="squat" title="Squats" subtitle="Easy on the wrists" selected={a.mission === 'squats'} onPress={() => set('mission', 'squats')} />
+          <Option icon="jack" title="Jumping jacks" subtitle="Gets your heart going" selected={a.mission === 'jacks'} onPress={() => set('mission', 'jacks')} />
+          <Option icon="shuffle" title="Random" subtitle="A different one every day" selected={a.mission === 'random'} onPress={() => set('mission', 'random')} />
+          <Option icon="scan" title="Scan to stop" subtitle="Walk to the bathroom and scan a code" selected={a.mission === 'scan'} onPress={() => set('mission', 'scan')} />
         </Q>
       )}
       {step === 'plan' && (
         <View style={{ gap: 14, marginTop: 10 }}>
-          <T size={30} weight="800">
-            Your RiseRep plan
+          <T size={40} variant="display">
+            Your plan
           </T>
-          <T size={18} color={colors.textDim}>
+          <T size={17} color={colors.textDim}>
             {plan.headline}
           </T>
-          <Card style={{ gap: 12 }}>
+          <Card style={{ gap: 16, marginTop: 8 }}>
             <Row label="Mission" value={plan.mission === 'scan' ? 'Scan to stop' : `${plan.reps} ${label(plan.mission)}`} />
             <Row label="Snooze" value="Gone" />
             <Row label="Time back each week" value={`about ${plan.hoursBackPerWeek} h`} />
           </Card>
-          <T size={14} color={colors.textMuted}>
-            Based on your answers about snoozing on weekdays.
+          <T size={13} color={colors.textMuted}>
+            Time back is an estimate from how often you said you snooze on weekdays.
           </T>
         </View>
       )}
       {step === 'try' && (
-        <View style={{ gap: 16, marginTop: 30 }}>
-          <T size={56} align="center">
-            📱
-          </T>
-          <T size={30} weight="800" align="center">
+        <View style={{ gap: 16, marginTop: 40, alignItems: 'center' }}>
+          <View style={{ width: 88, height: 88, borderRadius: 44, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="camera" size={36} color={colors.accent} />
+          </View>
+          <T size={40} variant="display" align="center">
             Try it before tomorrow
           </T>
-          <T size={17} color={colors.textDim} align="center">
+          <T size={17} color={colors.textDim} align="center" style={{ maxWidth: 380 }}>
             Lean your phone against something on the floor, step back until your whole body is in view, and do 3 reps.
           </T>
         </View>
       )}
       {step === 'permissions' && (
         <View style={{ gap: 14, marginTop: 20 }}>
-          <T size={30} weight="800">
+          <T size={40} variant="display">
             Two quick permissions
           </T>
-          <Card style={{ gap: 6 }}>
-            <T size={17} weight="700">
-              ⏰ Alarms and notifications
-            </T>
-            <T size={15} color={colors.textDim}>
-              So RiseRep can ring like your built-in alarm, even in silent mode.
-            </T>
-          </Card>
-          <Card style={{ gap: 6 }}>
-            <T size={17} weight="700">
-              📷 Camera
-            </T>
-            <T size={15} color={colors.textDim}>
-              Asked when your first mission starts. Reps are counted on your phone and nothing is recorded.
-            </T>
-          </Card>
+          <Perm icon="bell" title="Alarms and notifications" body="So RiseRep can ring like your built-in alarm, even in silent mode." />
+          <Perm icon="camera" title="Camera" body="Asked when your first mission starts. Reps are counted on your phone and nothing is recorded." />
         </View>
       )}
     </Screen>
@@ -188,8 +169,8 @@ function label(m: MissionType) {
 
 function Q({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <View style={{ gap: 8, marginTop: 10 }}>
-      <T size={30} weight="800">
+    <View style={{ gap: 10, marginTop: 6 }}>
+      <T size={36} variant="display">
         {title}
       </T>
       {sub ? (
@@ -197,18 +178,34 @@ function Q({ title, sub, children }: { title: string; sub?: string; children: Re
           {sub}
         </T>
       ) : null}
-      <View style={{ marginTop: 12 }}>{children}</View>
+      <View style={{ marginTop: 16 }}>{children}</View>
     </View>
+  );
+}
+
+function Perm({ icon, title, body }: { icon: 'bell' | 'camera'; title: string; body: string }) {
+  return (
+    <Card style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+      <Icon name={icon} size={22} color={colors.accent} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <T size={16} weight="semibold">
+          {title}
+        </T>
+        <T size={14} color={colors.textDim}>
+          {body}
+        </T>
+      </View>
+    </Card>
   );
 }
 
 function Row({ label: l, value }: { label: string; value: string }) {
   return (
     <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-      <T size={16} color={colors.textDim}>
+      <T size={15} color={colors.textDim}>
         {l}
       </T>
-      <T size={16} weight="700" style={{ flexShrink: 1 }} align="right">
+      <T size={15} weight="semibold" style={{ flexShrink: 1 }} align="right">
         {value}
       </T>
     </View>

@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Alarm } from './core/alarms';
+import { alarmsActive } from './core/paywall';
 import { WakeLog } from './core/streaks';
 import { syncAlarms } from './services/alarmService';
 import { checkPro, initPurchases, onProChange } from './services/purchases';
@@ -50,12 +51,14 @@ export function StoreProvider({ children, initial }: { children: React.ReactNode
   useEffect(() => {
     if (!loaded.current || initial) return;
     saveState(state);
-    const sig = JSON.stringify(state.alarms.map((a) => [a.id, a.hour, a.minute, a.days, a.enabled, a.label, a.mission.type]));
+    // After the free mornings, alarms only ring with Pro.
+    const armed = alarmsActive(isPro, state.logs.length) ? state.alarms : [];
+    const sig = JSON.stringify(armed.map((a) => [a.id, a.hour, a.minute, a.days, a.enabled, a.label, a.mission.type]));
     if (sig !== lastSynced.current) {
       lastSynced.current = sig;
-      syncAlarms(state.alarms).catch(() => {});
+      syncAlarms(armed).catch(() => {});
     }
-  }, [state, initial]);
+  }, [state, initial, isPro]);
 
   const upsertAlarm = useCallback((a: Alarm) => {
     setState((s) => {

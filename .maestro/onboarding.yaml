@@ -44,7 +44,7 @@ appId: com.riserep.app
     commands:
       - tapOn: "Allow"
 - extendedWaitUntil:
-    visible: "Wake up on the first alarm. Every day."
+    visible: "Up on the first alarm. Every morning."
     timeout: 20000
 - takeScreenshot: 05-paywall
 - tapOn:

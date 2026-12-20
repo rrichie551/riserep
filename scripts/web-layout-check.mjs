@@ -19,7 +19,7 @@ const VIEWPORTS = [
   ['ipad-mini', 744, 1133],
   ['ipad-pro-13', 1032, 1376],
 ];
-const SHOTS = ['onboarding', 'snooze', 'goal', 'time', 'pick', 'plan', 'try', 'permissions', 'home', 'locked', 'edit', 'mission', 'squats', 'scan', 'success', 'paywall', 'offer', 'settings'];
+const SHOTS = ['onboarding', 'snooze', 'goal', 'time', 'pick', 'plan', 'try', 'permissions', 'home', 'locked', 'edit', 'mission', 'squats', 'scan', 'success', 'paywall', 'onboarding-paywall', 'free', 'settings'];
 
 const browser = await chromium.launch();
 const problems = [];

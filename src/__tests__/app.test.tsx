@@ -39,8 +39,9 @@ describe('first launch', () => {
     expect(screen.getByText('Two quick permissions')).toBeTruthy();
     await (fireEvent.press(screen.getByTestId('onb-allow')));
     expect(WakeAlarm!.requestAuthorization).toHaveBeenCalled();
-    await screen.findByText('Wake up on the first alarm. Every day.');
-    expect(screen.getByText('Start my 3-day free trial')).toBeTruthy();
+    await screen.findByText('Up on the first alarm. Every morning.');
+    expect(screen.getByText('Start 3-day free trial')).toBeTruthy();
+    expect(screen.getByText('Try 3 free mornings first')).toBeTruthy();
     await (fireEvent.press(screen.getByTestId('paywall-cta')));
     // Home with the alarm from the quiz (6:30 AM default), armed with AlarmKit
     await screen.findByTestId('next-time');
@@ -50,32 +51,43 @@ describe('first launch', () => {
 });
 
 describe('paywall', () => {
-  it('shows the lifetime offer once when closed, then closes', async () => {
+  it('closes in one tap with no second offer', async () => {
     const onClose = jest.fn();
     await render(wrap(<Paywall onDone={jest.fn()} onClose={onClose} />));
     await screen.findByText('$29.99');
     await fireEvent.press(screen.getByTestId('paywall-close'));
-    expect(screen.getByText('Own RiseRep for life')).toBeTruthy();
-    expect(screen.getByText('Get lifetime for $59.99')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('paywall-close'));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers lifetime as a plain one-time option', async () => {
+    await render(wrap(<Paywall onDone={jest.fn()} onClose={jest.fn()} />));
+    await screen.findByText('$59.99');
+    await fireEvent.press(screen.getByTestId('plan-lifetime'));
+    expect(screen.getByTestId('paywall-cta')).toHaveTextContent('Buy once');
+    expect(screen.getByText('$59.99 once. No subscription.')).toBeTruthy();
   });
 
   it('switches to the monthly plan with no trial', async () => {
     await render(wrap(<Paywall onDone={jest.fn()} onClose={jest.fn()} />));
     await screen.findByText('$7.99');
     await fireEvent.press(screen.getByTestId('plan-monthly'));
-    expect(screen.getByTestId('paywall-cta')).toHaveTextContent('Continue');
-    expect(screen.getByText(/SAVE 69%/)).toBeTruthy();
+    expect(screen.getByTestId('paywall-cta')).toHaveTextContent('Subscribe');
+    expect(screen.getByText(/Save 69%/)).toBeTruthy();
   });
 });
 
 describe('home', () => {
   const alarms = [newAlarm({ id: 'a1', hour: 6, minute: 30, days: [] })];
-  it('pauses alarms for free users in hard paywall mode', async () => {
+  const wake = (i: number) => ({ date: `2026-12-1${i}`, alarmId: 'a1', scheduledAt: 0, completedAt: 1, mission: 'pushups', reps: 10 });
+  it('lets free users keep alarms on for their first mornings', async () => {
+    await render(wrap(<Home onEdit={jest.fn()} onNew={jest.fn()} onSettings={jest.fn()} onPaywall={jest.fn()} now={new Date(2026, 11, 21, 5, 0)} />, { alarms, logs: [wake(1)], isPro: false }));
+    expect(screen.getByTestId('next-time')).toHaveTextContent('6:30 AM');
+    expect(screen.getByText(/2 of 3 free mornings left/)).toBeTruthy();
+  });
+  it('pauses alarms after the free mornings and asks once, calmly', async () => {
     const onPaywall = jest.fn();
-    await render(wrap(<Home onEdit={jest.fn()} onNew={jest.fn()} onSettings={jest.fn()} onPaywall={onPaywall} now={new Date(2026, 11, 21, 5, 0)} />, { alarms, isPro: false }));
-    expect(screen.getByText('Your alarms are paused')).toBeTruthy();
+    await render(wrap(<Home onEdit={jest.fn()} onNew={jest.fn()} onSettings={jest.fn()} onPaywall={onPaywall} now={new Date(2026, 11, 21, 5, 0)} />, { alarms, logs: [wake(1), wake(2), wake(3)], isPro: false }));
+    expect(screen.getByText('Paused')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('toggle-a1'));
     expect(onPaywall).toHaveBeenCalled();
   });

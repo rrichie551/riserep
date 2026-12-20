@@ -20,7 +20,9 @@
       "infoPlist": {
         "NSAlarmKitUsageDescription": "RiseRep sets your wake-up alarms so they ring like the built-in Clock app, even in silent mode.",
         "NSCameraUsageDescription": "RiseRep uses the camera to count your wake-up reps or scan your stop code. Everything is processed on your phone and nothing is recorded.",
-        "UIBackgroundModes": ["audio"],
+        "UIBackgroundModes": [
+          "audio"
+        ],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -32,8 +34,13 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["android.permission.CAMERA"],
-      "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.SYSTEM_ALERT_WINDOW"],
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -61,11 +68,16 @@
       [
         "expo-build-properties",
         {
-          "ios": { "deploymentTarget": "16.4" },
-          "android": { "minSdkVersion": 26 }
+          "ios": {
+            "deploymentTarget": "16.4"
+          },
+          "android": {
+            "minSdkVersion": 26
+          }
         }
       ],
-      "./plugins/withAlarmActivity"
+      "./plugins/withAlarmActivity",
+      "expo-font"
     ],
     "extra": {
       "rcIosKey": "",

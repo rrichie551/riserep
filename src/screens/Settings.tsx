@@ -6,6 +6,7 @@ import { alarmPermissionStatus, capabilities, requestAlarmPermissions, scheduleT
 import { isMockStore, restore } from '../services/purchases';
 import { useStore } from '../store';
 import { colors } from '../theme';
+import { Icon } from '../components/Icon';
 import { Button, Card, Header, Screen, T, Toggle } from '../components/ui';
 
 export function Settings({ onBack, onPaywall }: { onBack: () => void; onPaywall: () => void }) {
@@ -22,11 +23,11 @@ export function Settings({ onBack, onPaywall }: { onBack: () => void; onPaywall:
   return (
     <Screen>
       <Header title="Settings" onBack={onBack} />
-      <Card style={{ gap: 10, marginBottom: 14 }}>
-        <T size={17} weight="800">
-          {isPro ? 'RiseRep Pro is active' : 'Free plan'}
+      <Card style={{ gap: 12, marginBottom: 12 }}>
+        <T size={22} variant="display">
+          {isPro ? 'RiseRep Pro is on' : 'Free mornings'}
         </T>
-        {!isPro ? <Button title="See plans" onPress={onPaywall} testID="settings-plans" /> : null}
+        {!isPro ? <Button title="See RiseRep Pro" onPress={onPaywall} testID="settings-plans" /> : null}
         <Button
           title="Restore purchases"
           variant="secondary"
@@ -52,7 +53,7 @@ export function Settings({ onBack, onPaywall }: { onBack: () => void; onPaywall:
         ) : null}
       </Card>
 
-      <Card style={{ gap: 12, marginBottom: 14 }}>
+      <Card style={{ gap: 14, marginBottom: 12 }}>
         <Row label="Alarm type" value={engine} />
         <Row label="Alarm permission" value={perm} />
         {perm !== 'authorized' && Platform.OS !== 'web' ? (
@@ -74,13 +75,13 @@ export function Settings({ onBack, onPaywall }: { onBack: () => void; onPaywall:
           />
         ) : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <T size={16}>24-hour time</T>
+          <T size={15}>24-hour time</T>
           <Toggle label="24-hour time" value={settings.use24h} onChange={(use24h) => updateSettings({ use24h })} />
         </View>
       </Card>
 
-      <Card style={{ gap: 8, marginBottom: 14 }}>
-        <T size={17} weight="800">
+      <Card style={{ gap: 8, marginBottom: 12 }}>
+        <T size={22} variant="display">
           Getting reps counted
         </T>
         <T size={15} color={colors.textDim}>
@@ -103,7 +104,7 @@ function Row({ label, value }: { label: string; value: string }) {
       <T size={15} color={colors.textDim}>
         {label}
       </T>
-      <T size={15} weight="700" align="right" style={{ flexShrink: 1 }}>
+      <T size={15} weight="semibold" align="right" style={{ flexShrink: 1 }}>
         {value}
       </T>
     </View>
@@ -113,10 +114,8 @@ function Row({ label, value }: { label: string; value: string }) {
 function LinkRow({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="link" onPress={onPress} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-      <T size={16}>{label}</T>
-      <T size={16} color={colors.textMuted}>
-        ›
-      </T>
+      <T size={15}>{label}</T>
+      <Icon name="chevron" size={16} color={colors.textMuted} />
     </Pressable>
   );
 }

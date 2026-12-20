@@ -1,20 +1,22 @@
 import * as Sharing from 'expo-sharing';
 import * as StoreReview from 'expo-store-review';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useRef } from 'react';
 import { Platform, Share, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { formatTime, MISSION_LABEL, MissionType } from '../core/alarms';
+import { FREE_MORNINGS, freeMorningsLeft } from '../core/paywall';
 import { currentStreak } from '../core/streaks';
 import { useStore } from '../store';
 import { colors, radius } from '../theme';
-import { Button, Screen, T } from '../components/ui';
+import { SunMark } from '../components/Icon';
+import { Button, Card, Screen, T } from '../components/ui';
 
-export function Success({ type, reps, wokeAt, onDone }: { type: string; reps: number; wokeAt: Date; onDone: () => void }) {
-  const { logs, settings, updateSettings } = useStore();
+export function Success({ type, reps, wokeAt, onDone, onPaywall }: { type: string; reps: number; wokeAt: Date; onDone: () => void; onPaywall: () => void }) {
+  const { logs, settings, updateSettings, isPro } = useStore();
   const cardRef = useRef<React.ComponentRef<typeof View>>(null);
   const streak = currentStreak(logs, wokeAt);
+  const left = freeMorningsLeft(logs.length);
 
   // Ask for a rating after the third good morning, once. That's when people are happiest.
   useEffect(() => {
@@ -46,39 +48,56 @@ export function Success({ type, reps, wokeAt, onDone }: { type: string; reps: nu
   return (
     <Screen
       footer={
-        <View style={{ gap: 10 }}>
-          <Button title="Send proof to my Wake Squad" onPress={share} testID="success-share" />
+        <View style={{ gap: 4 }}>
+          <Button title="Send to my Wake Squad" icon="share" onPress={share} testID="success-share" />
           <Button title="Done" variant="ghost" onPress={onDone} testID="success-done" />
         </View>
       }
     >
-      <T size={34} weight="800" align="center" style={{ marginTop: 30 }}>
-        You're up. 🎉
+      <T size={44} variant="display" align="center" style={{ marginTop: 36 }}>
+        You're up.
       </T>
-      <T size={16} color={colors.textDim} align="center" style={{ marginTop: 6, marginBottom: 24 }}>
-        Alarm off. Here's your proof card.
+      <T size={15} color={colors.textDim} align="center" style={{ marginTop: 6, marginBottom: 28 }}>
+        Alarm off. Here's your proof.
       </T>
-      <View ref={cardRef} collapsable={false} style={{ borderRadius: radius.lg, overflow: 'hidden', alignSelf: 'center', width: '100%', maxWidth: 380 }}>
-        <LinearGradient colors={[colors.orange, colors.amber]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 26, gap: 8 }}>
-          <T size={14} weight="800" color={colors.bg}>
-            RISEREP · PROOF OF WAKE
+      <View
+        ref={cardRef}
+        collapsable={false}
+        style={{ borderRadius: radius.lg, overflow: 'hidden', alignSelf: 'center', width: '100%', maxWidth: 380, backgroundColor: colors.cream, padding: 26 }}
+      >
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <T size={11} variant="label" weight="semibold" color={colors.ink}>
+            Proof of wake
           </T>
-          <T size={56} weight="800" color={colors.bg} testID="success-time">
-            {formatTime(wokeAt.getHours(), wokeAt.getMinutes(), settings.use24h)}
+          <SunMark size={30} />
+        </View>
+        <T size={72} variant="display" color={colors.ink} testID="success-time" style={{ marginTop: 18 }}>
+          {formatTime(wokeAt.getHours(), wokeAt.getMinutes(), settings.use24h)}
+        </T>
+        <T size={17} weight="medium" color={colors.ink}>
+          {label}
+        </T>
+        <View style={{ height: 1, backgroundColor: 'rgba(20,18,15,0.12)', marginVertical: 18 }} />
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <T size={14} weight="semibold" color={colors.ink}>
+            {streak} day streak
           </T>
-          <T size={20} weight="700" color={colors.bg}>
-            {label}
+          <T size={14} color="rgba(20,18,15,0.6)">
+            {wokeAt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · RiseRep
           </T>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
-            <T size={16} weight="800" color={colors.bg}>
-              🔥 {streak} day streak
-            </T>
-            <T size={16} weight="700" color={colors.bg}>
-              {wokeAt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-            </T>
-          </View>
-        </LinearGradient>
+        </View>
       </View>
+
+      {!isPro ? (
+        <Card style={{ marginTop: 22, gap: 10 }}>
+          <T size={14} color={colors.textDim}>
+            {left > 0
+              ? `${left} of ${FREE_MORNINGS} free mornings left. Pro keeps your alarms on after that.`
+              : `That was your last free morning. Keep tomorrow's alarm on with Pro.`}
+          </T>
+          <Button title={left > 0 ? 'See Pro' : 'Keep my alarms on'} variant={left > 0 ? 'secondary' : 'primary'} onPress={onPaywall} testID="success-pro" />
+        </Card>
+      ) : null}
     </Screen>
   );
 }

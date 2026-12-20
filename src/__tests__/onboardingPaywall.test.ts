@@ -1,5 +1,5 @@
 import { buildPlan } from '../core/onboarding';
-import { PLANS, perWeek, savingsVsMonthly, shouldShowExitOffer, trialReminderDate } from '../core/paywall';
+import { alarmsActive, freeMorningsLeft, PLANS, perWeek, savingsVsMonthly, trialReminderDate } from '../core/paywall';
 import { codesMatch, makeStopCode, normalizeCode } from '../core/scan';
 
 describe('onboarding plan', () => {
@@ -35,10 +35,13 @@ describe('paywall helpers', () => {
     expect(trialReminderDate(start, 3)).toEqual(new Date(2026, 11, 23, 10));
     expect(trialReminderDate(start, 1)).toBeNull();
   });
-  it('shows the exit offer only once and never to subscribers', () => {
-    expect(shouldShowExitOffer({ exitOfferShown: false, isPro: false })).toBe(true);
-    expect(shouldShowExitOffer({ exitOfferShown: true, isPro: false })).toBe(false);
-    expect(shouldShowExitOffer({ exitOfferShown: false, isPro: true })).toBe(false);
+  it('gives three free mornings, then alarms need Pro', () => {
+    expect(freeMorningsLeft(0)).toBe(3);
+    expect(freeMorningsLeft(2)).toBe(1);
+    expect(freeMorningsLeft(9)).toBe(0);
+    expect(alarmsActive(false, 2)).toBe(true);
+    expect(alarmsActive(false, 3)).toBe(false);
+    expect(alarmsActive(true, 30)).toBe(true);
   });
 });
 

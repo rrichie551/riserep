@@ -5,11 +5,20 @@ import { Alert, Platform, TextInput, View } from 'react-native';
 import { Alarm, DAY_SHORT, DEFAULT_REPS, MISSION_LABEL, MissionType, newAlarm, validateAlarm } from '../core/alarms';
 import { normalizeCode } from '../core/scan';
 import { useStore } from '../store';
-import { colors, radius } from '../theme';
+import { colors, fonts, radius } from '../theme';
 import { TimePicker } from '../components/TimePicker';
-import { Button, Card, Chip, Header, Screen, Stepper, T } from '../components/ui';
+import { IconName } from '../components/Icon';
+import { Button, Card, Chip, Header, Option, Screen, Stepper, T } from '../components/ui';
 
 const TYPES: MissionType[] = ['pushups', 'squats', 'jacks', 'random', 'scan'];
+const MISSION_ICON: Record<MissionType, IconName> = { pushups: 'pushup', squats: 'squat', jacks: 'jack', random: 'shuffle', scan: 'scan' };
+const MISSION_SUB: Record<MissionType, string> = {
+  pushups: 'Phone on the floor, side-on',
+  squats: 'Stand facing the phone',
+  jacks: 'Stand facing the phone',
+  random: 'A different one each morning',
+  scan: 'Walk to a code in another room',
+};
 
 export function EditAlarm({ alarmId, onDone, onTest }: { alarmId?: string; onDone: () => void; onTest: (a: Alarm) => void }) {
   const { alarms, upsertAlarm, deleteAlarm, settings } = useStore();
@@ -57,7 +66,7 @@ export function EditAlarm({ alarmId, onDone, onTest }: { alarmId?: string; onDon
           }}
         />
         <View style={{ position: 'absolute', bottom: 40, left: 20, right: 20, gap: 10 }}>
-          <T size={17} weight="700" align="center">
+          <T size={17} weight="semibold" align="center">
             Point at a barcode or QR code in another room
           </T>
           <Button title="Cancel" variant="secondary" onPress={() => setScanning(false)} />
@@ -82,7 +91,7 @@ export function EditAlarm({ alarmId, onDone, onTest }: { alarmId?: string; onDon
       <TimePicker hour={a.hour} minute={a.minute} use24h={settings.use24h} onChange={(hour, minute) => setA((x) => ({ ...x, hour, minute }))} />
 
       <Section title="Repeat">
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 3 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 4 }}>
           {DAY_SHORT.map((d, i) => (
             <Chip key={i} label={d} selected={a.days.includes(i)} onPress={() => toggleDay(i)} style={{ flex: 1, minWidth: 0, paddingHorizontal: 0 }} testID={`day-${i}`} />
           ))}
@@ -93,23 +102,21 @@ export function EditAlarm({ alarmId, onDone, onTest }: { alarmId?: string; onDon
       </Section>
 
       <Section title="Mission">
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {TYPES.map((t) => (
-            <Chip key={t} label={MISSION_LABEL[t]} selected={a.mission.type === t} onPress={() => setMission(t)} testID={`mission-${t}`} />
-          ))}
-        </View>
+        {TYPES.map((t) => (
+          <Option key={t} icon={MISSION_ICON[t]} title={MISSION_LABEL[t]} subtitle={MISSION_SUB[t]} selected={a.mission.type === t} onPress={() => setMission(t)} testID={`mission-${t}`} />
+        ))}
         {a.mission.type === 'scan' ? (
-          <Card style={{ marginTop: 12, gap: 10 }}>
-            <T size={15} color={colors.textDim}>
+          <Card style={{ marginTop: 4, gap: 12 }}>
+            <T size={14} color={colors.textDim}>
               Scan a barcode or QR code that lives in another room, like your toothpaste or a printed code by the sink. To stop the alarm, you'll need to walk there and scan it.
             </T>
-            <T size={15} weight="700">
-              {a.mission.scanCode ? '✓ Code registered' : 'No code yet'}
+            <T size={15} weight="semibold" color={a.mission.scanCode ? colors.success : colors.textDim}>
+              {a.mission.scanCode ? 'Code saved' : 'No code yet'}
             </T>
             <Button title={a.mission.scanCode ? 'Scan a different code' : 'Scan a code'} variant="secondary" onPress={startScan} />
           </Card>
         ) : (
-          <Card style={{ marginTop: 12 }}>
+          <Card style={{ marginTop: 4 }}>
             <Stepper value={a.mission.reps} onChange={(reps) => setA((x) => ({ ...x, mission: { ...x.mission, reps } }))} min={1} max={100} label="reps" testID="reps" />
           </Card>
         )}
@@ -123,13 +130,14 @@ export function EditAlarm({ alarmId, onDone, onTest }: { alarmId?: string; onDon
           placeholderTextColor={colors.textMuted}
           maxLength={40}
           style={{
-            backgroundColor: colors.card,
-            borderColor: colors.border,
+            backgroundColor: colors.surface,
+            borderColor: colors.hairline,
             borderWidth: 1,
             borderRadius: radius.md,
             color: colors.text,
-            fontSize: 17,
-            padding: 14,
+            fontSize: 16,
+            fontFamily: fonts.regular,
+            padding: 16,
           }}
           accessibilityLabel="Alarm label"
           testID="edit-label"
@@ -154,9 +162,9 @@ export function EditAlarm({ alarmId, onDone, onTest }: { alarmId?: string; onDon
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <View style={{ marginTop: 22 }}>
-      <T size={14} weight="600" color={colors.textDim} style={{ marginBottom: 10 }}>
-        {title.toUpperCase()}
+    <View style={{ marginTop: 30 }}>
+      <T size={12} variant="label" weight="medium" color={colors.textMuted} style={{ marginBottom: 12 }}>
+        {title}
       </T>
       {children}
     </View>

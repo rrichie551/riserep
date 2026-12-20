@@ -26,10 +26,12 @@ appId: com.riserep.app
     element:
       id: "edit-label"
 - takeScreenshot: edit
-- tapOn: "‹ Back"
+- tapOn:
+    id: "header-back"
 - tapOn:
     id: "home-settings"
 - takeScreenshot: settings
-- tapOn: "‹ Back"
+- tapOn:
+    id: "header-back"
 - assertVisible:
     id: "home-new"

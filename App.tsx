@@ -1,3 +1,6 @@
+import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from '@expo-google-fonts/instrument-serif';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useEffect, useState } from 'react';
 import { AppState, Platform } from 'react-native';
@@ -22,7 +25,7 @@ export type Route =
   | { name: 'edit'; alarmId?: string }
   | { name: 'mission'; alarmId: string | null; mission: MissionConfig; ringing: boolean; from: 'onboarding' | 'home' | 'alarm' }
   | { name: 'success'; type: string; reps: number; wokeAt: number }
-  | { name: 'paywall'; then: 'home'; exitOffer?: boolean }
+  | { name: 'paywall'; then: 'home'; context?: 'onboarding' | 'default' }
   | { name: 'settings' };
 
 function Router({ demo }: { demo: DemoSetup | null }) {
@@ -90,7 +93,7 @@ function Router({ demo }: { demo: DemoSetup | null }) {
           onTryMission={(m: MissionType) =>
             setRoute({ name: 'mission', alarmId: null, mission: { type: m, reps: 3 }, ringing: false, from: 'onboarding' })
           }
-          onFinish={() => setRoute({ name: 'paywall', then: 'home' })}
+          onFinish={() => setRoute({ name: 'paywall', then: 'home', context: 'onboarding' })}
         />
       );
     case 'home':
@@ -122,9 +125,17 @@ function Router({ demo }: { demo: DemoSetup | null }) {
         />
       );
     case 'success':
-      return <Success type={route.type} reps={route.reps} wokeAt={new Date(route.wokeAt)} onDone={() => setRoute({ name: 'home' })} />;
+      return (
+        <Success
+          type={route.type}
+          reps={route.reps}
+          wokeAt={new Date(route.wokeAt)}
+          onDone={() => setRoute({ name: 'home' })}
+          onPaywall={() => setRoute({ name: 'paywall', then: 'home' })}
+        />
+      );
     case 'paywall':
-      return <Paywall initialOffer={route.exitOffer} onDone={() => setRoute({ name: 'home' })} onClose={() => setRoute({ name: 'home' })} />;
+      return <Paywall context={route.context} onDone={() => setRoute({ name: 'home' })} onClose={() => setRoute({ name: 'home' })} />;
     case 'settings':
       return <Settings onBack={() => setRoute({ name: 'home' })} onPaywall={() => setRoute({ name: 'paywall', then: 'home' })} />;
   }
@@ -132,6 +143,15 @@ function Router({ demo }: { demo: DemoSetup | null }) {
 
 export default function App() {
   const demo = Platform.OS === 'web' ? demoFromUrl() : null;
+  const [fontsLoaded, fontError] = useFonts({
+    InstrumentSerif_400Regular,
+    InstrumentSerif_400Regular_Italic,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+  });
+  // Text renders in system fonts if loading fails, rather than leaving a blank screen.
+  if (!fontsLoaded && !fontError) return null;
   return (
     <SafeAreaProvider>
       <StoreProvider initial={demo?.state}>

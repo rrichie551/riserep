@@ -41,7 +41,16 @@ export function trialReminderDate(start: Date, days: number): Date | null {
   return new Date(start.getTime() + (days - 1) * 24 * 3600 * 1000);
 }
 
-/** The lifetime offer appears once, the first time someone closes the paywall without buying. */
-export function shouldShowExitOffer(state: { exitOfferShown: boolean; isPro: boolean }): boolean {
-  return !state.isPro && !state.exitOfferShown;
+/**
+ * Everyone gets their first few real wake-ups free, with every feature, so they feel it work
+ * before being asked to pay. After that, alarms need Pro (trial, subscription or lifetime).
+ */
+export const FREE_MORNINGS = 3;
+
+export function freeMorningsLeft(completedWakes: number): number {
+  return Math.max(0, FREE_MORNINGS - completedWakes);
+}
+
+export function alarmsActive(isPro: boolean, completedWakes: number): boolean {
+  return isPro || freeMorningsLeft(completedWakes) > 0;
 }

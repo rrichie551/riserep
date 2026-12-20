@@ -6,7 +6,6 @@ import { WakeLog } from './core/streaks';
 
 export interface Settings {
   onboarded: boolean;
-  exitOfferShown: boolean;
   use24h: boolean;
   quiz?: QuizAnswers;
   trialStartedAt?: number;
@@ -27,7 +26,7 @@ export const defaultState = (): PersistedState => ({
   version: 1,
   alarms: [],
   logs: [],
-  settings: { onboarded: false, exitOfferShown: false, use24h: false },
+  settings: { onboarded: false, use24h: false },
 });
 
 export async function loadState(): Promise<PersistedState> {

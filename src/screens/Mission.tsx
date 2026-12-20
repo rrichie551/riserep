@@ -43,7 +43,7 @@ export function Mission({
   demoState?: Partial<RepState>;
 }) {
   const insets = useSafeAreaInsets();
-  const { width, height, scale } = useLayout();
+  const { width, height } = useLayout();
   const resolved = useMemo(() => resolveMission(mission, new Date().getDate()), [mission]);
   const [exercise, setExercise] = useState<Exercise>(resolved.type === 'scan' ? 'pushups' : (resolved.type as Exercise));
   const target = resolved.reps;
@@ -102,7 +102,7 @@ export function Mission({
   if (Platform.OS !== 'web' && perm && !perm.granted) {
     return (
       <View style={[styles.center, { paddingTop: insets.top + 20, paddingHorizontal: 24 }]}>
-        <T size={26} weight="800" align="center">
+        <T size={34} variant="display" align="center">
           Camera access needed
         </T>
         <T size={16} color={colors.textDim} align="center" style={{ marginVertical: 14 }}>
@@ -132,7 +132,7 @@ export function Mission({
           </View>
         )}
         <View style={[styles.overlayTop, { paddingTop: insets.top + 16 }]}>
-          <T size={30} weight="800" align="center">
+          <T size={36} variant="display" align="center">
             Go scan your code
           </T>
           <T size={16} color={colors.textDim} align="center">
@@ -148,19 +148,19 @@ export function Mission({
     <View style={{ flex: 1, backgroundColor: colors.bg }} testID="mission-screen">
       <PoseCameraView active style={StyleSheet.absoluteFill} onPose={onPose} demoScene={exercise} />
       <View style={[styles.overlayTop, { paddingTop: insets.top + 14 }]}>
-        <T size={15} weight="800" color={colors.amber} align="center">
-          {MISSION_LABEL[exercise].toUpperCase()}
+        <T size={12} variant="label" weight="semibold" color={colors.accent} align="center">
+          {MISSION_LABEL[exercise]}
         </T>
-        <T size={20 * scale} weight="700" align="center" testID="mission-feedback">
+        <T size={26} variant="display" align="center" testID="mission-feedback">
           {state.inPosition || state.reps > 0 ? FEEDBACK_TEXT[state.feedback] : TIPS[exercise]}
         </T>
       </View>
       <View style={[styles.overlayBottom, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
         <ProgressRing size={ringSize} progress={progress}>
-          <T size={Math.round(ringSize * 0.32)} weight="800" testID="mission-reps">
+          <T size={Math.round(ringSize * 0.4)} variant="display" testID="mission-reps">
             {state.reps}
           </T>
-          <T size={15} color={colors.textDim}>
+          <T size={13} color={colors.textDim}>
             of {target}
           </T>
         </ProgressRing>
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 18,
     gap: 6,
-    backgroundColor: 'rgba(11,16,32,0.72)',
+    backgroundColor: 'rgba(15,14,13,0.78)',
   },
   overlayBottom: {
     position: 'absolute',
@@ -193,6 +193,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 18,
     paddingHorizontal: 20,
-    backgroundColor: 'rgba(11,16,32,0.72)',
+    backgroundColor: 'rgba(15,14,13,0.78)',
   },
 });

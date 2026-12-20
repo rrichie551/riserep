@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { CONFIG } from '../config';
 import { describeDays, formatCountdown, formatTime, MISSION_LABEL, nextAlarm } from '../core/alarms';
+import { alarmsActive, FREE_MORNINGS, freeMorningsLeft } from '../core/paywall';
 import { currentStreak, last7, weeklyScore } from '../core/streaks';
 import { useStore } from '../store';
 import { colors, radius } from '../theme';
-import { Button, Card, Screen, T, Toggle } from '../components/ui';
+import { Icon } from '../components/Icon';
+import { Button, Card, IconButton, Screen, T, Toggle } from '../components/ui';
 
 export function Home({
   onEdit,
@@ -29,139 +30,158 @@ export function Home({
     return () => clearInterval(t);
   }, [fixedNow]);
 
-  const locked = CONFIG.paywallMode === 'hard' && !isPro;
+  const active = alarmsActive(isPro, logs.length);
+  const left = freeMorningsLeft(logs.length);
   const next = nextAlarm(alarms, now);
   const streak = currentStreak(logs, now);
   const score = weeklyScore(logs, now);
   const strip = last7(logs, now);
-  const canAdd = isPro || CONFIG.paywallMode === 'freemium' ? isPro || alarms.length < 1 : false;
 
   return (
-    <Screen
-      footer={<Button title="+ New alarm" onPress={canAdd ? onNew : onPaywall} testID="home-new" />}
-    >
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 14 }}>
-        <T size={26} weight="800">
+    <Screen footer={<Button title="New alarm" icon="plus" onPress={onNew} testID="home-new" />}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 10, paddingBottom: 8 }}>
+        <T size={26} variant="display">
           RiseRep
         </T>
-        <Pressable accessibilityRole="button" accessibilityLabel="Settings" hitSlop={12} onPress={onSettings} testID="home-settings">
-          <T size={24}>⚙️</T>
-        </Pressable>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          {!isPro ? (
+            <Pressable onPress={onPaywall} accessibilityRole="button" accessibilityLabel="See RiseRep Pro" testID="home-pro" hitSlop={8} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.accentLine }}>
+              <T size={12} weight="semibold" color={colors.accent}>
+                Pro
+              </T>
+            </Pressable>
+          ) : null}
+          <IconButton icon="settings" label="Settings" onPress={onSettings} testID="home-settings" />
+        </View>
       </View>
 
-      {locked ? (
-        <Pressable onPress={onPaywall} accessibilityRole="button" testID="home-locked">
-          <Card style={{ borderColor: colors.orange, borderWidth: 2, marginBottom: 14, gap: 4 }}>
-            <T size={17} weight="800">
-              Your alarms are paused
-            </T>
-            <T size={15} color={colors.textDim}>
-              Start your free trial to switch them on. Tap to see plans.
-            </T>
-          </Card>
-        </Pressable>
-      ) : null}
-
-      <Card style={{ gap: 6, marginBottom: 14 }}>
-        <T size={14} color={colors.textDim} weight="600">
-          NEXT ALARM
+      <View style={{ paddingVertical: 26 }}>
+        <T size={12} variant="label" color={colors.textMuted} weight="medium">
+          Next alarm
         </T>
-        {next && !locked ? (
+        {next && active ? (
           <>
-            <T size={48} weight="800" testID="next-time">
+            <T size={76} variant="display" testID="next-time" style={{ marginTop: 6 }}>
               {formatTime(next.alarm.hour, next.alarm.minute, settings.use24h)}
             </T>
-            <T size={16} color={colors.textDim}>
+            <T size={15} color={colors.textDim} style={{ marginTop: 2 }}>
               in {formatCountdown(now, next.at)} · {MISSION_LABEL[next.alarm.mission.type]}
               {next.alarm.mission.type !== 'scan' ? ` × ${next.alarm.mission.reps}` : ''}
             </T>
           </>
         ) : (
-          <T size={20} weight="700">
-            No alarm set
+          <T size={40} variant="display" color={colors.textDim} style={{ marginTop: 8 }}>
+            {next ? 'Paused' : 'No alarm yet'}
           </T>
         )}
-      </Card>
-
-      <View style={{ flexDirection: 'row', gap: 12, marginBottom: 14 }}>
-        <Card style={{ flex: 1, gap: 2 }}>
-          <T size={30} weight="800" testID="streak">
-            🔥 {streak}
-          </T>
-          <T size={14} color={colors.textDim}>
-            day streak
-          </T>
-        </Card>
-        <Card style={{ flex: 1, gap: 2 }}>
-          <T size={30} weight="800">
-            {score}
-          </T>
-          <T size={14} color={colors.textDim}>
-            wake score this week
-          </T>
-        </Card>
       </View>
 
-      <Card style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 20 }}>
+      {!isPro ? (
+        active ? (
+          <Pressable onPress={onPaywall} accessibilityRole="button" testID="home-free-left" style={{ marginBottom: 18 }}>
+            <T size={13} color={colors.textMuted}>
+              {left} of {FREE_MORNINGS} free mornings left ·{' '}
+              <T size={13} color={colors.accent} weight="medium">
+                See Pro
+              </T>
+            </T>
+          </Pressable>
+        ) : (
+          <Card style={{ marginBottom: 18, gap: 12, borderColor: colors.accentLine }}>
+            <T size={22} variant="display">
+              That's {FREE_MORNINGS} mornings up on time.
+            </T>
+            <T size={14} color={colors.textDim}>
+              Your free mornings are done, so alarms are paused. Keep them ringing with Pro.
+            </T>
+            <Button title="Keep my alarms on" onPress={onPaywall} testID="home-locked" />
+          </Card>
+        )
+      ) : null}
+
+      <Card style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Icon name="flame" size={20} color={colors.accent} />
+          <View>
+            <T size={22} weight="semibold" testID="streak">
+              {streak}
+            </T>
+            <T size={12} color={colors.textMuted}>
+              day streak
+            </T>
+          </View>
+        </View>
+        <View style={{ width: 1, alignSelf: 'stretch', backgroundColor: colors.hairline, marginHorizontal: 14 }} />
+        <View style={{ flex: 1 }}>
+          <T size={22} weight="semibold">
+            {score}
+          </T>
+          <T size={12} color={colors.textMuted}>
+            wake score this week
+          </T>
+        </View>
+      </Card>
+
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 6, marginBottom: 30 }}>
         {strip.map((d) => (
-          <View key={d.key} style={{ alignItems: 'center', gap: 6 }}>
+          <View key={d.key} style={{ alignItems: 'center', gap: 8 }}>
             <View
               style={{
-                width: 30,
-                height: 30,
-                borderRadius: 15,
-                backgroundColor: d.done ? colors.orange : colors.bgRaised,
+                width: 28,
+                height: 28,
+                borderRadius: 14,
+                backgroundColor: d.done ? colors.accent : 'transparent',
                 borderWidth: 1,
-                borderColor: d.done ? colors.orange : colors.border,
+                borderColor: d.done ? colors.accent : colors.hairlineStrong,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <T size={13} weight="800" color={d.done ? colors.bg : colors.textMuted}>
-                {d.done ? '✓' : ''}
-              </T>
+              {d.done ? <Icon name="check" size={14} color={colors.ink} strokeWidth={2.4} /> : null}
             </View>
-            <T size={12} color={colors.textDim}>
+            <T size={11} color={colors.textMuted}>
               {d.label}
             </T>
           </View>
         ))}
-      </Card>
+      </View>
 
-      <T size={14} color={colors.textDim} weight="600" style={{ marginBottom: 8 }}>
-        ALARMS
+      <T size={12} variant="label" color={colors.textMuted} weight="medium" style={{ marginBottom: 10 }}>
+        Alarms
       </T>
       {alarms.length === 0 ? (
         <T size={15} color={colors.textMuted}>
-          Tap “New alarm” to set your first wake-up.
+          Set your first wake-up with New alarm.
         </T>
       ) : null}
       {alarms.map((a) => (
         <Pressable key={a.id} onPress={() => onEdit(a.id)} accessibilityRole="button" testID={`alarm-${a.id}`}>
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              padding: 16,
-              borderRadius: radius.md,
-              backgroundColor: colors.card,
-              borderWidth: 1,
-              borderColor: colors.border,
-              marginBottom: 10,
-              opacity: a.enabled && !locked ? 1 : 0.55,
-            }}
-          >
-            <View style={{ flex: 1, gap: 2 }}>
-              <T size={30} weight="800">
-                {formatTime(a.hour, a.minute, settings.use24h)}
-              </T>
-              <T size={14} color={colors.textDim} numberOfLines={1}>
-                {a.label} · {describeDays(a.days)} · {MISSION_LABEL[a.mission.type]}
-                {a.mission.type !== 'scan' ? ` × ${a.mission.reps}` : ''}
-              </T>
+          {({ pressed }) => (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                paddingVertical: 16,
+                paddingHorizontal: 18,
+                borderRadius: radius.md,
+                backgroundColor: pressed ? colors.surface2 : colors.surface,
+                borderWidth: 1,
+                borderColor: colors.hairline,
+                marginBottom: 10,
+              }}
+            >
+              <View style={{ flex: 1, gap: 2, opacity: a.enabled && active ? 1 : 0.45 }}>
+                <T size={34} variant="display">
+                  {formatTime(a.hour, a.minute, settings.use24h)}
+                </T>
+                <T size={13} color={colors.textDim} numberOfLines={1}>
+                  {a.label} · {describeDays(a.days)} · {MISSION_LABEL[a.mission.type]}
+                  {a.mission.type !== 'scan' ? ` × ${a.mission.reps}` : ''}
+                </T>
+              </View>
+              <Toggle label={`Alarm ${formatTime(a.hour, a.minute)}`} value={a.enabled} onChange={(v) => (active ? toggleAlarm(a.id, v) : onPaywall())} testID={`toggle-${a.id}`} />
             </View>
-            <Toggle label={`Alarm ${formatTime(a.hour, a.minute)}`} value={a.enabled} onChange={(v) => (locked ? onPaywall() : toggleAlarm(a.id, v))} testID={`toggle-${a.id}`} />
-          </View>
+          )}
         </Pressable>
       ))}
     </Screen>

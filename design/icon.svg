@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB547"/>
+      <stop offset="1" stop-color="#FF6B2C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.72" r="0.55">
+      <stop offset="0" stop-color="#FF6B2C" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0B1020" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#0B1020"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <!-- rising sun -->
+  <path d="M232 740 A280 280 0 0 1 792 740 Z" fill="url(#sun)"/>
+  <!-- horizon -->
+  <rect x="150" y="740" width="724" height="34" rx="17" fill="#FFF7EE"/>
+  <!-- up chevron: the rep -->
+  <path d="M362 420 L512 270 L662 420" fill="none" stroke="#FFF7EE" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

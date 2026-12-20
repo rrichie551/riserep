@@ -1,0 +1,24 @@
+# Visits every main screen on the current screen size, for layout screenshots.
+appId: com.riserep.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "home-new"
+    timeout: 30000
+- takeScreenshot: ${OUT}/home
+- tapOn:
+    id: "home-new"
+- assertVisible:
+    id: "edit-save"
+- scrollUntilVisible:
+    element:
+      id: "edit-label"
+- takeScreenshot: ${OUT}/edit
+- tapOn: "‹ Back"
+- tapOn:
+    id: "home-settings"
+- takeScreenshot: ${OUT}/settings
+- tapOn: "‹ Back"
+- assertVisible:
+    id: "home-new"

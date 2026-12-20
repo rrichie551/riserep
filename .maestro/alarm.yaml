@@ -1,0 +1,23 @@
+# Rings a real test alarm through the native module and checks the app opens the mission.
+appId: com.riserep.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "home-settings"
+    timeout: 30000
+- tapOn:
+    id: "home-settings"
+- tapOn:
+    id: "settings-test"
+- runFlow:
+    when:
+      visible: "OK"
+    commands:
+      - tapOn: "OK"
+- extendedWaitUntil:
+    visible:
+      id: "mission-screen"
+    timeout: 90000
+- takeScreenshot: ${OUT}/07-alarm-mission
+- assertVisible: "PUSH-UPS"

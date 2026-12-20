@@ -1,0 +1,50 @@
+name: CI (tests, layouts, store images)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Unit and screen tests
+        run: npx jest --ci
+      - name: Export web preview
+        run: npx expo export --platform web --output-dir web-dist
+        env:
+          EXPO_NO_TELEMETRY: 1
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Serve preview
+        run: |
+          python3 -m http.server 8088 --directory web-dist &
+          sleep 2
+      - name: Check every screen on 9 phone and tablet sizes
+        run: node scripts/web-layout-check.mjs http://localhost:8088 layout-shots
+      - name: Make store screenshots and graphics
+        if: always()
+        run: node scripts/store-screenshots.mjs http://localhost:8088 store-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-shots
+          path: layout-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots
+          path: store-shots

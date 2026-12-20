@@ -1,0 +1,57 @@
+# End-to-end: first launch -> onboarding -> paywall (test store) -> home with an armed alarm.
+appId: com.riserep.app
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible: "Your snooze button just got fired."
+    timeout: 60000
+- takeScreenshot: ${OUT}/01-welcome
+- tapOn:
+    id: "onb-next"
+- tapOn: "Every morning"
+- tapOn:
+    id: "onb-next"
+- tapOn: "Gym before work"
+- tapOn:
+    id: "onb-next"
+- takeScreenshot: ${OUT}/02-time
+- tapOn:
+    id: "onb-next"
+- tapOn:
+    id: "onb-next"
+- takeScreenshot: ${OUT}/03-mission-pick
+- tapOn:
+    id: "onb-next"
+- assertVisible: "Your RiseRep plan"
+- takeScreenshot: ${OUT}/04-plan
+- tapOn:
+    id: "onb-next"
+- tapOn:
+    id: "onb-skip"
+- tapOn:
+    id: "onb-allow"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: "Wake up on the first alarm. Every day."
+    timeout: 20000
+- takeScreenshot: ${OUT}/05-paywall
+- tapOn:
+    id: "paywall-cta"
+- extendedWaitUntil:
+    visible:
+      id: "next-time"
+    timeout: 20000
+- assertVisible: "6:30 AM"
+- takeScreenshot: ${OUT}/06-home

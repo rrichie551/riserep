@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<!--
+  RiseRep landing page. Single file, inline CSS, no external scripts or fonts.
+  Before publishing, replace every [PLACEHOLDER]:
+    - riserep.app (domain not yet bought) in canonical, og:url and JSON-LD
+    - #appstore and #playstore with the real store links (use campaign tags: ct=website on iOS, utm_source=website on Play)
+    - support@riserep.app
+  Put the real screenshots at assets/hero.png (portrait phone screen, about 1170 x 2532) and assets/og.png (1200 x 630).
+  Swap the text badges for Apple's and Google's official badge artwork once the apps are live (download from their marketing sites).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiseRep: Do push-ups to turn off your alarm</title>
+<meta name="description" content="RiseRep is a real alarm clock that won't stop until you do push-ups, squats or jumping jacks on camera, or scan a code in another room. On-device, no account, no ads.">
+<link rel="canonical" href="https://riserep.app/">
+<meta name="theme-color" content="#0B1020">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RiseRep">
+<meta property="og:title" content="RiseRep: Do push-ups to turn off your alarm">
+<meta property="og:description" content="Your snooze button just got fired. A real alarm that stops only when you finish your wake-up mission.">
+<meta property="og:url" content="https://riserep.app/">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RiseRep alarm screen asking for 10 push-ups to turn off a 6:00 alarm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RiseRep: Do push-ups to turn off your alarm">
+<meta name="twitter:description" content="Your snooze button just got fired. A real alarm that stops only when you finish your wake-up mission.">
+<meta name="twitter:image" content="assets/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "RiseRep",
+  "operatingSystem": "iOS 26 or later, Android",
+  "applicationCategory": "HealthApplication",
+  "description": "An alarm clock that won't stop until you complete a wake-up mission: push-ups, squats, jumping jacks counted on-device, or scanning a code in another room.",
+  "url": "https://riserep.app/",
+  "offers": [
+    {"@type": "Offer", "name": "Yearly", "price": "29.99", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Monthly", "price": "7.99", "priceCurrency": "USD"}
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --orange: #FF6B2C;
+    --amber: #FFB547;
+    --navy: #0B1020;
+    --navy-2: #151B33;
+    --navy-3: #1E2747;
+    --cream: #FFF7EE;
+    --muted: #C9CCDA;
+    --ink: #0B1020;
+    --radius: 18px;
+    --max: 1120px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--cream);
+    background: var(--navy);
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--amber); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--amber); color: var(--ink); padding: 8px 12px; z-index: 10; }
+  .skip:focus { left: 8px; top: 8px; }
+
+  /* Header */
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(11, 16, 32, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--navy-3); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .brand-mark { width: 32px; height: 32px; flex: none; }
+  nav.links { display: none; gap: 22px; }
+  nav.links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  nav.links a:hover { color: var(--cream); }
+  .btn-small { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 800; text-decoration: none; padding: 9px 14px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 44px 0 56px; background:
+      radial-gradient(120% 70% at 50% 110%, rgba(255, 107, 44, 0.55) 0%, rgba(255, 181, 71, 0.22) 35%, rgba(11, 16, 32, 0) 70%),
+      var(--navy); }
+  .hero .wrap { display: grid; gap: 36px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); background: rgba(255, 181, 71, 0.12); border: 1px solid rgba(255, 181, 71, 0.35); padding: 5px 10px; border-radius: 999px; }
+  h1 { font-size: clamp(2.1rem, 9vw, 4.2rem); line-height: 1.04; letter-spacing: -0.03em; margin: 16px 0 14px; font-weight: 900; }
+  h1 .hl { background: linear-gradient(90deg, var(--orange), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(1.05rem, 3.6vw, 1.3rem); color: var(--muted); margin: 0 0 24px; max-width: 34ch; }
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; min-width: 170px; padding: 10px 16px; border-radius: 12px; background: #000; color: #fff; text-decoration: none; border: 1px solid #3a3f55; }
+  .badge:hover { border-color: var(--amber); }
+  .badge svg { width: 24px; height: 24px; flex: none; }
+  .badge small { display: block; font-size: 0.7rem; line-height: 1.1; opacity: 0.85; }
+  .badge strong { display: block; font-size: 1.05rem; line-height: 1.15; }
+  .fine { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
+
+  #hero-shot { position: relative; width: min(280px, 78vw); margin: 0 auto; aspect-ratio: 300 / 610; }
+  #hero-shot svg { width: 100%; height: 100%; }
+  #hero-shot img { position: absolute; left: 5.33%; top: 2.62%; width: 89.33%; height: 94.75%; object-fit: cover; border-radius: 9% / 4.4%; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  section.alt { background: var(--navy-2); }
+  section.cream { background: var(--cream); color: var(--ink); }
+  section.cream .muted { color: #4a4f63; }
+  h2 { font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 900; }
+  .section-lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 32px; max-width: 60ch; }
+  section.cream .section-lead { color: #4a4f63; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .card { background: var(--navy-3); border-radius: var(--radius); padding: 22px; border: 1px solid rgba(255, 255, 255, 0.06); }
+  section.cream .card { background: #fff; border: 1px solid #f0e2d2; }
+  .card h3 { margin: 10px 0 6px; font-size: 1.2rem; }
+  .card p { margin: 0; color: var(--muted); }
+  section.cream .card p { color: #4a4f63; }
+  .step-num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--amber)); color: var(--ink); font-weight: 900; }
+  .icon { width: 40px; height: 40px; }
+
+  .split { display: grid; gap: 28px; align-items: center; }
+  .proof { background: linear-gradient(160deg, var(--navy-3), var(--navy)); border: 1px solid rgba(255, 181, 71, 0.35); border-radius: 22px; padding: 22px; max-width: 360px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+  .proof .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .proof .row:last-child { border-bottom: 0; }
+  .proof .big { font-size: 2.4rem; font-weight: 900; color: var(--amber); line-height: 1; }
+  .proof .label { color: var(--muted); font-size: 0.9rem; }
+  ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ul.ticks li { padding-left: 32px; position: relative; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--orange); box-shadow: inset 0 0 0 6px var(--orange), inset 0 0 0 20px var(--cream); }
+  section.cream ul.ticks li::before { box-shadow: inset 0 0 0 6px var(--orange), inset 0 0 0 20px #fff; }
+
+  /* Pricing */
+  .plans { display: grid; gap: 16px; grid-template-columns: 1fr; max-width: 760px; }
+  .plan { background: var(--navy-3); border-radius: var(--radius); padding: 26px; border: 2px solid transparent; position: relative; }
+  .plan.best { border-color: var(--orange); }
+  .tag { position: absolute; top: -13px; left: 22px; background: var(--orange); color: var(--ink); font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; }
+  .price { font-size: 2.4rem; font-weight: 900; line-height: 1; margin: 8px 0 4px; }
+  .price span { font-size: 1rem; font-weight: 600; color: var(--muted); }
+  .plan p { color: var(--muted); margin: 6px 0 0; }
+
+  /* FAQ */
+  .faq { max-width: 780px; display: grid; gap: 10px; }
+  details { background: #fff; border: 1px solid #f0e2d2; border-radius: 14px; padding: 0 18px; }
+  summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; font-weight: 800; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 1.5rem; color: var(--orange); }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0 0 16px; color: #4a4f63; }
+
+  /* CTA + footer */
+  .cta { text-align: center; }
+  .cta .badges { justify-content: center; }
+  footer { background: #070a15; padding: 36px 0 44px; color: var(--muted); font-size: 0.92rem; }
+  footer .wrap { display: grid; gap: 18px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer a { color: var(--cream); }
+
+  @media (min-width: 640px) {
+    .grid.three, .grid.four { grid-template-columns: repeat(2, 1fr); }
+    .plans { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    nav.links { display: flex; }
+    .hero { padding: 72px 0 84px; }
+    .hero .wrap { grid-template-columns: 1.15fr 0.85fr; }
+    #hero-shot { width: 300px; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .grid.four { grid-template-columns: repeat(4, 1fr); }
+    .split { grid-template-columns: 1fr 1fr; }
+    section { padding: 88px 0; }
+  }
+  @media (min-width: 1600px) {
+    :root { --max: 1240px; }
+    body { font-size: 17px; }
+  }
+  @media (max-width: 360px) {
+    .badge { min-width: 0; width: 100%; }
+    .btn-small { padding: 8px 10px; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="RiseRep home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF6B2C"/><stop offset="1" stop-color="#FFB547"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#bm)"/>
+        <path d="M6 22h20" stroke="#0B1020" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M10 22a6 6 0 0 1 12 0" fill="#0B1020"/>
+        <path d="M16 6v5M8.5 9.5l2.6 2.6M23.5 9.5l-2.6 2.6" stroke="#0B1020" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      RiseRep
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#missions">Missions</a>
+      <a href="#squad">Wake Squad</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn-small" href="#get">Get RiseRep</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Your snooze button just got fired</span>
+        <h1 id="hero-title">Do push-ups to <span class="hl">turn off your alarm.</span></h1>
+        <p class="lead">RiseRep is a real alarm clock that keeps ringing until you finish your wake-up mission. Reps are counted on your phone. Nothing is uploaded.</p>
+        <div class="badges" id="get">
+          <a class="badge" href="#appstore" aria-label="Download RiseRep on the App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+          <a class="badge" href="#playstore" aria-label="Get RiseRep on Google Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#EA4335" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#4285F4" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg>
+            <span><small>Get it on</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+        <p class="fine">Free for 3 days on the yearly plan. No account needed. iPhone with iOS 26 or later, and Android.</p>
+      </div>
+
+      <div id="hero-shot">
+        <svg viewBox="0 0 300 610" role="img" aria-label="Phone showing a RiseRep alarm at 6:00 asking for 10 push-ups">
+          <defs>
+            <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#151B33"/>
+              <stop offset="0.65" stop-color="#2A1E2B"/>
+              <stop offset="1" stop-color="#FF6B2C"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="296" height="606" rx="46" fill="#05070F" stroke="#2C3452" stroke-width="3"/>
+          <rect x="16" y="16" width="268" height="578" rx="34" fill="url(#scr)"/>
+          <rect x="112" y="28" width="76" height="20" rx="10" fill="#05070F"/>
+          <text x="150" y="150" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="64" font-weight="800" fill="#FFF7EE">6:00</text>
+          <text x="150" y="182" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="15" fill="#C9CCDA">Wake-up mission</text>
+          <circle cx="150" cy="300" r="74" fill="none" stroke="#2C3452" stroke-width="12"/>
+          <circle cx="150" cy="300" r="74" fill="none" stroke="#FFB547" stroke-width="12" stroke-linecap="round" stroke-dasharray="325 465" transform="rotate(-90 150 300)"/>
+          <text x="150" y="312" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="40" font-weight="900" fill="#FFF7EE">7/10</text>
+          <text x="150" y="410" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFF7EE">Push-ups</text>
+          <rect x="48" y="500" width="204" height="52" rx="26" fill="#FFF7EE"/>
+          <text x="150" y="532" text-anchor="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="16" font-weight="800" fill="#0B1020">3 more to stop</text>
+        </svg>
+        <img src="assets/hero.png" alt="RiseRep counting push-ups during a 6:00 alarm: rep counter at 7 of 10 with the alarm still ringing" width="1170" height="2532" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="section-lead">Three steps. The hard part is step two, and that's the point.</p>
+      <div class="grid three">
+        <div class="card">
+          <span class="step-num">1</span>
+          <h3>Set your alarm</h3>
+          <p>Pick a time and a mission. RiseRep uses your phone's real alarm system, so it rings on time from the lock screen, even when the app is closed.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">2</span>
+          <h3>Do the mission</h3>
+          <p>When it rings, prop your phone up and move. On-device pose detection counts every rep. Half reps don't count.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">3</span>
+          <h3>Alarm off, day on</h3>
+          <p>Hit your number and the alarm stops. Your streak grows and you get a proof card to send to your Wake Squad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Missions -->
+  <section id="missions" class="alt" aria-labelledby="missions-title">
+    <div class="wrap">
+      <h2 id="missions-title">Pick your wake-up mission</h2>
+      <p class="section-lead">Not just push-ups. Choose what works for your body, or let RiseRep choose for you.</p>
+      <div class="grid four">
+        <div class="card">
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FF6B2C"/><path d="M8 26h24M12 26l6-8h8M27 18a2.5 2.5 0 1 0 0-.1" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Push-ups</h3>
+          <p>The classic. Choose 5, 10, 20 or more.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FFB547"/><circle cx="20" cy="10" r="3" fill="#0B1020"/><path d="M20 14v8l-6 4v6M20 22l6 4v6M13 18h14" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Squats</h3>
+          <p>Easy on the wrists, still gets your blood moving.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FF6B2C"/><circle cx="20" cy="9" r="3" fill="#0B1020"/><path d="M20 13v10M20 23l-7 9M20 23l7 9M20 16l-8-6M20 16l8-6" stroke="#0B1020" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+          <h3>Jumping jacks</h3>
+          <p>The fastest way from groggy to awake.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#FFB547"/><path d="M10 10h7v7h-7zM23 10h7v7h-7zM10 23h7v7h-7zM23 23h3v3h-3zM27 27h3v3h-3z" fill="#0B1020"/></svg>
+          <h3>Scan to stop</h3>
+          <p>Stick a QR code or barcode in the bathroom or kitchen. You have to walk there to turn it off.</p>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:20px">Feeling brave? <strong style="color:var(--cream)">Random mode</strong> picks the mission each morning, so you can't plan your way out of it.</p>
+    </div>
+  </section>
+
+  <!-- Wake Squad -->
+  <section id="squad" class="cream" aria-labelledby="squad-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="squad-title">Wake Squad: proof you were up</h2>
+        <p class="section-lead">Mornings are easier when someone is expecting you. After every mission, RiseRep makes a proof card you can send to a friend, your partner, your roommate or the group chat. Or post it.</p>
+        <ul class="ticks">
+          <li>Your wake-up time, reps and streak on one card</li>
+          <li>Send it anywhere with your phone's share button</li>
+          <li>A weekly wake-up score so you can see real progress</li>
+        </ul>
+      </div>
+      <div class="proof" role="img" aria-label="Example proof card: up at 5:58, 15 squats, 12 day streak">
+        <div class="row"><span class="label">Up at</span><span class="big">5:58</span></div>
+        <div class="row"><span class="label">Mission</span><strong>15 squats</strong></div>
+        <div class="row"><span class="label">Streak</span><strong>12 days</strong></div>
+        <div class="row"><span class="label">This week</span><strong>Wake-up score 86</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="privacy-title">Your bedroom stays private</h2>
+        <p class="section-lead">A camera in your bedroom at 6am should make you nervous. Here's how RiseRep handles it.</p>
+      </div>
+      <ul class="ticks">
+        <li><strong>On-device only.</strong> Camera frames are processed on your phone to count reps or read your code, then thrown away. Nothing is uploaded or saved.</li>
+        <li><strong>No account.</strong> No sign-up, no email, no password.</li>
+        <li><strong>No ads, no tracking.</strong> We don't sell or share data with advertisers.</li>
+        <li><strong>Purchases through Apple or Google.</strong> We only see whether your subscription is active. <a href="privacy.html">Read the privacy policy</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="alt" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <h2 id="pricing-title">Simple pricing</h2>
+      <p class="section-lead">Cheaper than the coffee you'll have time for now.</p>
+      <div class="plans">
+        <div class="plan best">
+          <span class="tag">Best value</span>
+          <h3 style="margin:6px 0 0">Yearly</h3>
+          <div class="price">$29.99 <span>/ year</span></div>
+          <p>About $2.50 a month. Starts with a 3-day free trial.</p>
+        </div>
+        <div class="plan">
+          <h3 style="margin:6px 0 0">Monthly</h3>
+          <div class="price">$7.99 <span>/ month</span></div>
+          <p>Flexible. Cancel any time.</p>
+        </div>
+      </div>
+      <p class="fine">Prices in US dollars; your local price may differ. Subscriptions renew automatically until you cancel in your Apple or Google account settings. Cancel at least 24 hours before your trial or period ends to avoid being charged. See <a href="terms.html">Terms of Use</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="cream" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Is it a real alarm or just a notification?</summary>
+          <p>A real alarm. On iPhone, RiseRep uses Apple's AlarmKit (iOS 26 or later). On Android, it uses exact alarms and a full-screen alarm screen. Both ring on time even when the app is closed.</p>
+        </details>
+        <details>
+          <summary>Does the camera upload my video?</summary>
+          <p>No. Rep counting and code scanning happen on your phone. Frames are processed in memory and never saved or sent anywhere.</p>
+        </details>
+        <details>
+          <summary>What if I can't do push-ups?</summary>
+          <p>Pick squats, jumping jacks or Scan to stop instead, and set any rep count you like. If you have an injury or a health condition, check with your doctor before using an exercise mission.</p>
+        </details>
+        <details>
+          <summary>Can I cheat?</summary>
+          <p>You can try. Half reps and head bobs don't count. Honestly, by the time you've tried to cheat, you're awake anyway.</p>
+        </details>
+        <details>
+          <summary>What do I need for Scan to stop?</summary>
+          <p>Any QR code or barcode: a product box, a printed code, a sticker. Register it in the app, stick it somewhere far from your bed, and scan it to stop the alarm.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>No. There's no sign-up. Your alarms, streaks and scores stay on your phone.</p>
+        </details>
+        <details>
+          <summary>How do I cancel?</summary>
+          <p>On iPhone: Settings, tap your name, Subscriptions. On Android: Play Store, your profile, Payments and subscriptions, Subscriptions. Cancel during the free trial and you won't be charged.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">Fire your snooze button.</h2>
+      <p class="section-lead" style="margin-left:auto;margin-right:auto">Set tomorrow's alarm tonight. Try the yearly plan free for 3 days.</p>
+      <div class="badges">
+        <a class="badge" href="#appstore" aria-label="Download RiseRep on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="badge" href="#playstore" aria-label="Get RiseRep on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#EA4335" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#4285F4" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:support@riserep.app">support@riserep.app</a>
+    </nav>
+    <p>&copy; 2026 [Your LLC name], Wyoming, USA. RiseRep is not affiliated with Apple or Google. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+  </div>
+</footer>
+</body>
+</html>

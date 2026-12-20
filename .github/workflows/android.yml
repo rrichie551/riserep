@@ -1,0 +1,68 @@
+name: Android (build + emulator tests)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          EXPO_NO_TELEMETRY: 1
+      - name: Build release APK (JS bundled in, debug-signed for testing)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: riserep-android-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+      - name: Run on emulator (phone, small phone and tablet sizes)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-front emulated
+          script: |
+            adb install -r android/app/build/outputs/apk/release/app-release.apk
+            mkdir -p e2e/phone e2e/small e2e/tablet
+            maestro test -e OUT=e2e/phone .maestro/onboarding.yaml
+            maestro test -e OUT=e2e/phone .maestro/alarm.yaml
+            adb shell wm size 720x1280 && adb shell wm density 320
+            maestro test -e OUT=e2e/small .maestro/screens.yaml
+            adb shell wm size 1600x2560 && adb shell wm density 320
+            maestro test -e OUT=e2e/tablet .maestro/screens.yaml
+            adb shell wm size reset && adb shell wm density reset
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-e2e-screens
+          path: |
+            e2e
+            ~/.maestro/tests

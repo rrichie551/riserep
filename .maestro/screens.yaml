@@ -2,6 +2,12 @@
 appId: com.riserep.app
 ---
 - launchApp
+# The emulator sometimes shows a system "isn't responding" dialog for another app; wait it out.
+- runFlow:
+    when:
+      visible: "Wait"
+    commands:
+      - tapOn: "Wait"
 - extendedWaitUntil:
     visible:
       id: "home-new"

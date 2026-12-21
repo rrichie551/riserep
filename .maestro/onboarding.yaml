@@ -5,6 +5,12 @@ appId: com.riserep.app
     clearState: true
     permissions:
       all: allow
+# The emulator sometimes shows a system "isn't responding" dialog for another app; wait it out.
+- runFlow:
+    when:
+      visible: "Wait"
+    commands:
+      - tapOn: "Wait"
 - extendedWaitUntil:
     visible: "Your snooze button just got fired."
     timeout: 60000

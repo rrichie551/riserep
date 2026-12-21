@@ -25,7 +25,7 @@ appId: com.riserep.app
 - takeScreenshot: 03-mission-pick
 - tapOn:
     id: "onb-next"
-- assertVisible: "Your RiseRep plan"
+- assertVisible: "Your plan"
 - takeScreenshot: 04-plan
 - tapOn:
     id: "onb-next"

@@ -72,7 +72,8 @@
             "deploymentTarget": "16.4"
           },
           "android": {
-            "minSdkVersion": 26
+            "minSdkVersion": 26,
+            "extraProguardRules": "# WorkManager/Room create these by reflection; R8 must keep them.\n-keep class androidx.work.impl.WorkDatabase_Impl { *; }\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.** { *; }\n-dontwarn androidx.work.**\n# ML Kit pose detection\n-keep class com.google.mlkit.** { *; }\n-dontwarn com.google.mlkit.**\n# RevenueCat\n-keep class com.revenuecat.purchases.** { *; }"
           }
         }
       ],

@@ -26,6 +26,10 @@ appId: com.riserep.app
     element:
       id: "edit-label"
 - takeScreenshot: edit
+- scrollUntilVisible:
+    element:
+      id: "header-back"
+    direction: UP
 - tapOn:
     id: "header-back"
 - tapOn:

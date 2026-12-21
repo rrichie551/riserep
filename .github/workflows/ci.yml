@@ -43,6 +43,7 @@ jobs:
         run: node scripts/store-screenshots.mjs http://localhost:8088 store-shots
       - name: Publish screenshots to the ci-results branch
         if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: scripts/publish-results.sh ci-results layout-shots store-shots

@@ -5,6 +5,7 @@ set -euo pipefail
 BRANCH=$1; shift
 TMP=$(mktemp -d)
 for d in "$@"; do [ -e "$d" ] && cp -R "$d" "$TMP/"; done
+rm -rf "$TMP"/*/maestro-debug
 cd "$TMP"
 git init -q -b "$BRANCH"
 git config user.name "riserep-ci"

@@ -66,12 +66,12 @@ jobs:
             adb logcat -c
             (adb logcat -v time > e2e/logcat.txt &)
             maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-onboarding .maestro/onboarding.yaml || (sleep 20 && maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-onboarding-retry .maestro/onboarding.yaml) || touch e2e/FAILED
-            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-alarm .maestro/alarm.yaml || touch e2e/FAILED
             adb shell wm size 720x1280 && adb shell wm density 320
             maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/small-screens .maestro/screens.yaml || touch e2e/FAILED
             adb shell wm size 1600x2560 && adb shell wm density 320
             maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/tablet-screens .maestro/screens.yaml || touch e2e/FAILED
             adb shell wm size reset && adb shell wm density reset
+            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-alarm .maestro/alarm.yaml || touch e2e/FAILED
             adb logcat -d -b crash > e2e/crash.txt || true
             test ! -f e2e/FAILED
       - name: Keep Maestro debug output with the screenshots

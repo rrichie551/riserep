@@ -1,0 +1,102 @@
+2026-12-21 04:41:39.205 xcodebuild[44571:124582] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-21 04:41:39.277 xcodebuild[44571:124582] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:FE35E0E6-E9D0-43D9-B622-8DC82794E7D8, OS:2
+
+*** If you believe this error represents a bug, please attach the result bundle at /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/maestro_xctestrunner_xcodebuild_output880669819780796997/Logs/Test/Test-maestro-driver-ios-2026.12.21_04-41-39-+0000.xcresult
+
+
+Test session results, code coverage, and logs:
+	/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/maestro_xctestrunner_xcodebuild_output880669819780796997/Logs/Test/Test-maestro-driver-ios-2026.12.21_04-41-39-+0000.xcresult
+
+Testing started
+  DVTErrorCreationDateKey = "2026-12-21 04:43:35 +0000";
+    IDERunOperationFailingWorker = IDELaunchiPhoneSimulatorLauncher;
+    SimCallingSelector = "installApplication:withOptions:error:";
+}
+--
+The operation couldn’t be completed. (Mach error -308 - (ipc/mig) server died)
+Domain: NSMachErrorDomain
+Code: -308
+--
+
+2026-12-21 04:43:35.040 xcodebuild[44571:124582] [MT] IDELaunchReport: 37c06e3d89f4e200:37c06e3d89f4e200: com.apple.dt.IDERunOperationWorkerFinished {
+    "device_identifier" = "FE35E0E6-E9D0-43D9-B622-8DC82794E7D8";
+    "device_model" = "iPhone18,2";
+    "device_osBuild" = "26.2 (23C54)";
+    "device_osBuild_monotonic" = 2302005400;
+    "device_os_variant" = 1;
+    "device_platform" = "com.apple.platform.iphonesimulator";
+    "device_platform_family" = 2;
+    "device_reality" = 2;
+    "device_thinningType" = "iPhone18,2";
+    "device_transport" = 4;
+    "launchSession_schemeCommand" = Test;
+    "launchSession_schemeCommand_enum" = 2;
+    "launchSession_targetArch" = arm64;
+    "launchSession_targetArch_enum" = 6;
+    "operation_duration_ms" = 105062;
+    "operation_errorCode" = 405;
+    "operation_errorDomain" = "com.apple.CoreSimulator.SimError";
+    "operation_errorWorker" = IDELaunchiPhoneSimulatorLauncher;
+    "operation_error_reportable" = 1;
+    "operation_name" = IDERunOperationWorkerGroup;
+    "param_consoleMode" = 0;
+    "param_debugger_attachToExtensions" = 0;
+    "param_debugger_attachToXPC" = 0;
+    "param_debugger_type" = 1;
+    "param_destination_isProxy" = 0;
+    "param_destination_platform" = "com.apple.platform.iphonesimulator";
+    "param_diag_MTE_enable" = 0;
+    "param_diag_MainThreadChecker_stopOnIssue" = 0;
+    "param_diag_MallocStackLogging_enableDuringAttach" = 0;
+    "param_diag_MallocStackLogging_enableForXPC" = 0;
+    "param_diag_allowLocationSimulation" = 1;
+    "param_diag_checker_mtc_enable" = 0;
+    "param_diag_checker_tpc_enable" = 0;
+    "param_diag_gpu_frameCapture_enable" = 3;
+    "param_diag_gpu_shaderValidation_enable" = 0;
+    "param_diag_gpu_validation_enable" = 1;
+    "param_diag_guardMalloc_enable" = 0;
+    "param_diag_memoryGraphOnResourceException" = 0;
+    "param_diag_queueDebugging_enable" = 0;
+    "param_diag_runtimeProfile_generate" = 0;
+    "param_diag_sanitizer_asan_enable" = 0;
+    "param_diag_sanitizer_tsan_enable" = 0;
+    "param_diag_sanitizer_tsan_stopOnIssue" = 0;
+    "param_diag_sanitizer_ubsan_enable" = 0;
+    "param_diag_sanitizer_ubsan_stopOnIssue" = 0;
+    "param_diag_showNonLocalizedStrings" = 0;
+    "param_diag_viewDebugging_enabled" = 0;
+    "param_diag_viewDebugging_insertDylibOnLaunch" = 0;
+    "param_install_style" = 2;
+    "param_launcher_UID" = 2;
+    "param_launcher_allowDeviceSensorReplayData" = 0;
+    "param_launcher_kind" = 0;
+    "param_launcher_style" = 0;
+    "param_launcher_substyle" = 64;
+    "param_runnable_appExtensionHostRunMode" = 0;
+    "param_runnable_productType" = "com.apple.product-type.application";
+    "param_testing_launchedForTesting" = 1;
+    "param_testing_suppressSimulatorApp" = 1;
+    "param_testing_usingCLI" = 0;
+    "sdk_canonicalName" = "iphonesimulator26.5";
+    "sdk_osVersion" = "26.5";
+    "sdk_platformID" = 7;
+    "sdk_variant" = iphonesimulator;
+    "sdk_version_monotonic" = 2305008100;
+}
+2026-12-21 04:43:35.176 xcodebuild[44571:124582] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-21 04:43:35.527 xcodebuild[44571:124582] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-21 04:43:38.095 xcodebuild[44571:124582] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-21 04:44:00.378 xcodebuild[44571:124582] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-21 04:44:10.604 xcodebuild[44571:124582] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-21 04:46:40.054 xcodebuild[44571:124582] [MT] IDETestOperationsObserverDebug: 292.215 elapsed -- Testing started completed.
+2026-12-21 04:46:40.054 xcodebuild[44571:124582] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 04:46:40.054 xcodebuild[44571:124582] [MT] IDETestOperationsObserverDebug: 292.215 sec, +292.215 sec -- end
+Testing failed:
+	Invalid device state
+	maestro-driver-iosUITests-Runner encountered an error (Failed to install or launch the test runner. (Underlying Error: Invalid device state. (Underlying Error: The operation couldn’t be completed. (Mach error -308 - (ipc/mig) server died))))
+
+** TEST EXECUTE FAILED **
+

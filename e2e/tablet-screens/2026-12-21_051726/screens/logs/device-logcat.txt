@@ -1,0 +1,19 @@
+--------- beginning of main
+12-21 05:17:35.192 I/adbd    (  439): host-17: connection terminated: write failed
+12-21 05:17:35.192 I/adbd    (  439): host-17: offline
+12-21 05:17:35.194 I/adbd    (  439): destroying transport host-17
+12-21 05:17:35.194 I/adbd    (  439): BlockingConnectionAdapter(host-17): stopping
+12-21 05:17:35.195 I/adbd    (  439): host-17: read failed: Success
+12-21 05:17:35.198 I/adbd    (  439): BlockingConnectionAdapter(host-17): stopped
+12-21 05:17:35.198 I/adbd    (  439): BlockingConnectionAdapter(host-17): destructing
+12-21 05:17:35.198 I/adbd    (  439): BlockingConnectionAdapter(host-17): already stopped
+12-21 05:17:35.688 I/adbd    (  439): host-18: write thread spawning
+12-21 05:17:35.688 I/adbd    (  439): host-18: read thread spawning
+12-21 05:17:35.690 I/adbd    (  439): host-18: already offline
+12-21 05:17:35.691 I/adbd    (  439): authentication not required
+12-21 05:17:35.891 D/InetDiagMessage(  560): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-21 05:17:35.891 D/InetDiagMessage(  560): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-21 05:17:35.891 D/InetDiagMessage(  560): Destroyed live tcp sockets for uids={10175} in 1ms
+12-21 05:17:35.897 D/InetDiagMessage(  560): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-21 05:17:35.899 D/InetDiagMessage(  560): Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-21 05:17:35.900 D/InetDiagMessage(  560): Destroyed live tcp sockets for uids={20175} in 8ms

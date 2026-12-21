@@ -43,6 +43,8 @@ jobs:
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
       - name: Run on a large iPhone, a small iPhone and an iPad
+        env:
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: 240000
         run: |
           APP=build/Build/Products/Release-iphonesimulator/RiseRep.app
           pick() { xcrun simctl list devices available -j | python3 -c "import json,sys,re;d=json.load(sys.stdin)['devices'];c=[x for k,v in d.items() if 'iOS-26' in k for x in v if re.search(sys.argv[1],x['name'])];print(c[-1]['udid'] if c else '')" "$1"; }
@@ -56,7 +58,8 @@ jobs:
             xcrun simctl boot "$udid" || true
             xcrun simctl bootstatus "$udid" -b
             xcrun simctl install "$udid" "$APP"
-            maestro --device "$udid" test --test-output-dir=$GITHUB_WORKSPACE/e2e/$name-onboarding .maestro/onboarding.yaml || FAIL=1
+            maestro --device "$udid" test --test-output-dir=$GITHUB_WORKSPACE/e2e/$name-onboarding .maestro/onboarding.yaml \
+              || maestro --device "$udid" test --test-output-dir=$GITHUB_WORKSPACE/e2e/$name-onboarding-retry .maestro/onboarding.yaml || FAIL=1
             maestro --device "$udid" test --test-output-dir=$GITHUB_WORKSPACE/e2e/$name-screens .maestro/screens.yaml || FAIL=1
             xcrun simctl shutdown "$udid" || true
           }

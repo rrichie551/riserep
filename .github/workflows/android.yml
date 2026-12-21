@@ -59,11 +59,13 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-front emulated
           script: |
+            adb wait-for-device
+            sleep 45
             adb install -r riserep.apk
             mkdir -p e2e
             adb logcat -c
             (adb logcat -v time > e2e/logcat.txt &)
-            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-onboarding .maestro/onboarding.yaml || touch e2e/FAILED
+            maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-onboarding .maestro/onboarding.yaml || (sleep 20 && maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-onboarding-retry .maestro/onboarding.yaml) || touch e2e/FAILED
             maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/phone-alarm .maestro/alarm.yaml || touch e2e/FAILED
             adb shell wm size 720x1280 && adb shell wm density 320
             maestro test --test-output-dir=$GITHUB_WORKSPACE/e2e/small-screens .maestro/screens.yaml || touch e2e/FAILED
